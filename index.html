@@ -116,6 +116,7 @@
     font-family: var(--font);
     font-size: .95rem;
     transition: transform var(--transition), filter var(--transition);
+    white-space: nowrap;
   }
   .cart-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
   .header-actions { display: flex; gap: 10px; align-items: center; }
@@ -513,6 +514,15 @@
     cursor: pointer;
   }
   .chat-form button:hover { filter: brightness(1.15); }
+  .chat-form .clear-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.15);
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .chat-form .clear-btn:hover { color: var(--text); border-color: var(--text); }
+  .chat-form button:disabled,
+  .chat-form input:disabled { opacity: .5; cursor: not-allowed; }
 
   /* ---------- Анимации ---------- */
   @keyframes rise {
@@ -527,6 +537,7 @@
     0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
     50% { box-shadow: 0 0 0 12px transparent; }
   }
+
   /* ---------- Планшеты ---------- */
   @media (max-width: 900px) {
     .nav { display: none; }
@@ -544,27 +555,15 @@
     .hero-actions .btn { width: 100%; max-width: 320px; }
     .section-title { font-size: 1.45rem; }
     .section-sub { margin-bottom: 28px; font-size: .92rem; }
-
-    /* Шапка: компактно, без обрезания */
     .header-inner { gap: 8px; }
     .header-actions { gap: 8px; }
-    /* Кнопка чата в шапке дублирует круглую кнопку снизу — на телефоне прячем её */
     #headerChatBtn { display: none; }
-    .cart-btn {
-      padding: 9px 14px;
-      font-size: .9rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .cart-btn { padding: 9px 14px; font-size: .9rem; flex-shrink: 0; }
     .logo { font-size: 1.05rem; }
-
-    /* Одна колонка вместо сетки */
     .product-grid { grid-template-columns: 1fr; gap: 16px; }
     .cards { grid-template-columns: 1fr; }
     .card { padding: 20px 18px; }
     .step { padding: 16px 18px; margin-bottom: 16px; }
-
-    /* Корзина и вход — шторкой снизу */
     .overlay { padding: 0; }
     .modal {
       width: 100%;
@@ -577,15 +576,7 @@
     }
     .cart-item img { width: 44px; height: 44px; }
     .cart-item-info h4 { font-size: .92rem; }
-
-    /* Чат: почти на весь экран, кнопка не мешает пальцем */
-    .chat-widget {
-      right: 8px;
-      left: 8px;
-      bottom: 86px;
-      width: auto;
-      height: min(68vh, 520px);
-    }
+    .chat-widget { right: 8px; left: 8px; bottom: 86px; width: auto; height: min(68vh, 520px); }
     .chat-fab { right: 14px; bottom: 14px; width: 54px; height: 54px; font-size: 1.3rem; }
   }
 </style>
@@ -662,7 +653,7 @@
 
 <footer class="site-footer">ShopSupport — учебный проект: чат-бот поддержки интернет-магазина</footer>
 
-<!-- Окно корзины (открывается поверх сайта) -->
+<!-- Окно корзины -->
 <div class="overlay" id="cartOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -695,7 +686,7 @@
   </div>
 </div>
 
-<!-- Плавающее окно бота -->
+<!-- Плавающий чат -->
 <button class="chat-fab" id="chatFab" title="Открыть чат поддержки">💬<span class="dot" id="unreadDot"></span></button>
 <div class="chat-widget" id="chatWidget" role="dialog" aria-label="Чат поддержки">
   <div class="chat-head">
@@ -710,24 +701,80 @@
   <div class="typing" id="typing">Бот печатает…</div>
   <form class="chat-form" id="chatForm">
     <input type="text" id="msgInput" placeholder="Напишите сообщение…" autocomplete="off" maxlength="2000">
-    <button type="submit" id="sendBtn">➤</button>
+    <button type="submit" id="sendBtn" title="Отправить">➤</button>
+    <button type="button" class="clear-btn" id="clearBtn" title="Очистить чат">🗑</button>
   </form>
 </div>
 
 <script>
 "use strict";
 
-// ===== Данные товаров =====
-var products = [
-  { id: 1, title: "Беспроводные наушники Pro", price: 12990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Headphones" },
-  { id: 2, title: "Смарт-часы Ultra", price: 8490, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Watch" },
-  { id: 3, title: "Фитнес-браслет Active", price: 2990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Band" },
-  { id: 4, title: "Умная колонка Mini", price: 5490, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Speaker" },
-  { id: 5, title: "Пауэрбанк 20000 mAh", price: 3490, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Powerbank" },
-  { id: 6, title: "Кабель USB-C, 2 метра", price: 990, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Cable" }
-];
+/* ============================================================
+   Модуль Bot: генерация ответов бота
+   ============================================================ */
+var Bot = (function () {
+  return {
+    reply: function (text) {
+      var t = text.toLowerCase();
+      if (t.indexOf("привет") >= 0 || t.indexOf("здравств") >= 0)
+        return "Здравствуйте! Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары.";
+      if (t.indexOf("заказ") >= 0 || t.indexOf("статус") >= 0)
+        return "Статус заказа: «Собирается — Отправлен — В пути — Доставлен». Видно в разделе «Мои заказы».";
+      if (t.indexOf("доставк") >= 0)
+        return "Доставка: курьером по Москве 1–2 дня (399 ₽, от 5000 ₽ бесплатно), в регионы 3–7 дней (299 ₽), в пункты выдачи от 2 дней (149 ₽).";
+      if (t.indexOf("оплат") >= 0 || t.indexOf("карт") >= 0)
+        return "Принимаем карты Мир/Visa/Mastercard, СБП и наличные при получении.";
+      if (t.indexOf("возврат") >= 0 || t.indexOf("верну") >= 0)
+        return "Возврат — в течение 14 дней при сохранённых чеке и упаковке. Деньги вернутся за 3–5 рабочих дней.";
+      if (t.indexOf("промокод") >= 0 || t.indexOf("скидк") >= 0)
+        return "Сейчас действует промокод SHOP10 — скидка 10%.";
+      if (t.indexOf("товар") >= 0 || t.indexOf("каталог") >= 0)
+        return "У нас есть наушники, смарт-часы, фитнес-браслеты, колонки и аксессуары. Посмотрите раздел «Товары» выше!";
+      if (t.indexOf("оператор") >= 0 || t.indexOf("человек") >= 0)
+        return "Передаю оператору: support@shop.example или 8-800-000-00-00, ежедневно с 9:00 до 21:00.";
+      if (t.indexOf("спасибо") >= 0)
+        return "Пожалуйста! Рады помочь 🙂";
+      if (t.indexOf("пока") >= 0 || t.indexOf("свидания") >= 0)
+        return "До свидания! Приятных покупок.";
+      return "Извините, я не понял вопрос. Напишите «оператор», чтобы связаться со специалистом.";
+    }
+  };
+})();
 
-// ===== Корзина =====
+/* ============================================================
+   Модуль Products: загрузка товаров через fetch + async/await
+   Если products.json недоступен — используется запасной список
+   ============================================================ */
+var Products = (function () {
+  var fallback = [
+    { id: 1, title: "Беспроводные наушники Pro", price: 12990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Headphones" },
+    { id: 2, title: "Смарт-часы Ultra", price: 8490, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Watch" },
+    { id: 3, title: "Фитнес-браслет Active", price: 2990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Band" },
+    { id: 4, title: "Умная колонка Mini", price: 5490, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Speaker" },
+    { id: 5, title: "Пауэрбанк 20000 mAh", price: 3490, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Powerbank" },
+    { id: 6, title: "Кабель USB-C, 2 метра", price: 990, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Cable" }
+  ];
+  return {
+    load: async function () {
+      try {
+        var res = await fetch("products.json");
+        if (!res.ok) throw new Error("Сервер ответил " + res.status);
+        var data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error("Пустой список товаров");
+        return data;
+      } catch (err) {
+        console.warn("products.json недоступен, использую встроенный список:", err.message);
+        return fallback;
+      }
+    }
+  };
+})();
+
+var products = [];
+
+/* ============================================================
+   Корзина: хранится в localStorage, не пропадает после F5
+   ============================================================ */
 var cart = [];
 try {
   cart = JSON.parse(localStorage.getItem("shop_cart") || "[]");
@@ -794,7 +841,7 @@ function updateCartUI() {
   document.getElementById("cartTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
 }
 
-// Делегирование кликов: работает всегда
+/* Делегирование кликов */
 document.getElementById("productsGrid").addEventListener("click", function (e) {
   var btn = e.target.closest(".btn-add");
   if (btn) addToCart(Number(btn.getAttribute("data-id")));
@@ -804,7 +851,7 @@ document.getElementById("cartItemsList").addEventListener("click", function (e) 
   if (btn) removeFromCart(Number(btn.getAttribute("data-index")));
 });
 
-// Открытие / закрытие корзины
+/* Открытие / закрытие корзины */
 var cartOverlay = document.getElementById("cartOverlay");
 document.getElementById("openCartBtn").addEventListener("click", function () {
   cartOverlay.classList.add("active");
@@ -824,7 +871,9 @@ document.getElementById("checkoutBtn").addEventListener("click", function () {
   closeCart();
 });
 
-// ===== Регистрация и вход =====
+/* ============================================================
+   Регистрация и вход: валидация формы, хранение в localStorage
+   ============================================================ */
 var authOverlay = document.getElementById("authOverlay");
 var isRegisterMode = false;
 
@@ -854,6 +903,7 @@ document.getElementById("authForm").addEventListener("submit", function (e) {
 
   if (!email || !password) { errorEl.textContent = "Заполните все поля"; return; }
   if (password.length < 6) { errorEl.textContent = "Пароль должен быть от 6 символов"; return; }
+  if (email.indexOf("@") < 1 || email.indexOf(".") < 0) { errorEl.textContent = "Введите корректный email"; return; }
 
   var users;
   try { users = JSON.parse(localStorage.getItem("shop_users") || "[]"); } catch (err) { users = []; }
@@ -884,19 +934,23 @@ document.getElementById("authForm").addEventListener("submit", function (e) {
 });
 document.getElementById("authCloseBtn").addEventListener("click", closeAuth);
 
-// При загрузке: если пользователь не «входил» — показать окно
+/* При загрузке: если пользователь не входил — показать окно */
 if (!localStorage.getItem("shop_user")) {
   openAuth();
 } else {
   setAuthMode(false);
 }
 
-// ===== Чат-бот =====
+/* ============================================================
+   Чат: отправка по кнопке и Enter, «бот печатает» с блокировкой,
+   очистка диалога кнопкой 🗑
+   ============================================================ */
 var chatWidget = document.getElementById("chatWidget");
 var chatBody = document.getElementById("chatBody");
 var typingEl = document.getElementById("typing");
 var msgInput = document.getElementById("msgInput");
-var chatWasOpened = false;
+var sendBtn = document.getElementById("sendBtn");
+var busy = false;
 
 function addMessage(sender, text) {
   var div = document.createElement("div");
@@ -906,34 +960,8 @@ function addMessage(sender, text) {
   chatBody.scrollTop = chatBody.scrollHeight;
 }
 
-function botReply(text) {
-  var t = text.toLowerCase();
-  if (t.indexOf("привет") >= 0 || t.indexOf("здравств") >= 0)
-    return "Здравствуйте! Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары.";
-  if (t.indexOf("заказ") >= 0 || t.indexOf("статус") >= 0)
-    return "Статус заказа: «Собирается — Отправлен — В пути — Доставлен». Видно в разделе «Мои заказы».";
-  if (t.indexOf("доставк") >= 0)
-    return "Доставка: курьером по Москве 1–2 дня (399 ₽, от 5000 ₽ бесплатно), в регионы 3–7 дней (299 ₽), в пункты выдачи от 2 дней (149 ₽).";
-  if (t.indexOf("оплат") >= 0 || t.indexOf("карт") >= 0)
-    return "Принимаем карты Мир/Visa/Mastercard, СБП и наличные при получении.";
-  if (t.indexOf("возврат") >= 0 || t.indexOf("верну") >= 0)
-    return "Возврат — в течение 14 дней при сохранённых чеке и упаковке. Деньги вернутся за 3–5 рабочих дней.";
-  if (t.indexOf("промокод") >= 0 || t.indexOf("скидк") >= 0)
-    return "Сейчас действует промокод SHOP10 — скидка 10%.";
-  if (t.indexOf("товар") >= 0 || t.indexOf("каталог") >= 0)
-    return "У нас есть наушники, смарт-часы, фитнес-браслеты, колонки и аксессуары. Посмотрите раздел «Товары» выше!";
-  if (t.indexOf("оператор") >= 0 || t.indexOf("человек") >= 0)
-    return "Передаю оператору: support@shop.example или 8-800-000-00-00, ежедневно с 9:00 до 21:00.";
-  if (t.indexOf("спасибо") >= 0)
-    return "Пожалуйста! Рады помочь 🙂";
-  if (t.indexOf("пока") >= 0 || t.indexOf("свидания") >= 0)
-    return "До свидания! Приятных покупок.";
-  return "Извините, я не понял вопрос. Напишите «оператор», чтобы связаться со специалистом.";
-}
-
 function openChat() {
   chatWidget.classList.add("open");
-  chatWasOpened = true;
   document.getElementById("unreadDot").style.display = "none";
   if (!chatBody.children.length) {
     addMessage("bot", "Здравствуйте! 👋 Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары.");
@@ -948,20 +976,34 @@ document.getElementById("chatCloseBtn").addEventListener("click", function () {
 document.getElementById("headerChatBtn").addEventListener("click", openChat);
 document.getElementById("heroChatBtn").addEventListener("click", openChat);
 
+/* Очистка чата */
+document.getElementById("clearBtn").addEventListener("click", function () {
+  chatBody.innerHTML = "";
+});
+
+/* Отправка сообщения: блокируем ввод, пока бот «печатает» */
 document.getElementById("chatForm").addEventListener("submit", function (e) {
   e.preventDefault();
+  if (busy) return;
   var text = msgInput.value.trim();
   if (!text) return;
   addMessage("user", text);
   msgInput.value = "";
+  busy = true;
+  sendBtn.disabled = true;
+  msgInput.disabled = true;
   typingEl.classList.add("show");
   setTimeout(function () {
     typingEl.classList.remove("show");
-    addMessage("bot", botReply(text));
+    addMessage("bot", Bot.reply(text));
+    busy = false;
+    sendBtn.disabled = false;
+    msgInput.disabled = false;
+    msgInput.focus();
   }, 900 + Math.random() * 600);
 });
 
-// Закрытие окон по Escape
+/* Закрытие окон по Escape */
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     chatWidget.classList.remove("open");
@@ -969,9 +1011,14 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-// ===== Старт =====
-renderProducts();
-updateCartUI();
+/* ============================================================
+   Старт: загрузка товаров из products.json (fetch + async/await)
+   ============================================================ */
+Products.load().then(function (list) {
+  products = list;
+  renderProducts();
+  updateCartUI();
+});
 </script>
 </body>
 </html>
