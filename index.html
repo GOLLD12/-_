@@ -170,7 +170,6 @@
   .card h3 { margin-bottom: 8px; font-size: 1.08rem; }
   .card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
 
-  /* Товары */
   .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -292,7 +291,6 @@
     50% { box-shadow: 0 0 0 12px transparent; }
   }
 
-  /* Чат */
   .chat-fab {
     position: fixed;
     right: 22px;
@@ -492,7 +490,6 @@
   .api-panel .btn-mini:hover { background: rgba(255,255,255,.08); }
   .api-note { color: var(--muted); margin-top: 6px; font-size: .72rem; }
 
-  /* Модальное окно авторизации */
   .auth-overlay {
     position: fixed;
     inset: 0;
@@ -599,7 +596,6 @@
 <body>
 <div class="bg-glow"></div>
 
-<!-- Модальное окно авторизации -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-modal">
     <button class="auth-close" id="authClose">&times;</button>
@@ -661,7 +657,6 @@
     <h2 class="section-title">Популярные товары</h2>
     <p class="section-sub">Выбирайте и добавляйте в корзину — бот поможет с оформлением</p>
     <div class="product-grid" id="productsGrid">
-      <!-- Товары будут добавлены JS -->
     </div>
   </section>
 
@@ -686,8 +681,7 @@
 </main>
 
 <footer class="site-footer">ShopSupport — учебный проект: чат-бот поддержки интернет-магазина</footer>
-
-<!-- Плавающее окно бота -->
+  
 <div class="chat-widget" id="chatWidget" role="dialog" aria-label="Чат поддержки">
   <div class="chat-head">
     <span class="ava">🤖</span>
@@ -701,278 +695,208 @@
   <div class="typing" id="typing"><span></span><span></span><span></span></div>
   <form class="chat-form" id="chatForm">
     <input type="text" id="msgInput" placeholder="Напишите сообщение…" autocomplete="off" maxlength="2000">
-    <button type="submit" id="sendBtn" title="Отправить">➤</button>
-    <button type="button" class="clear-btn" id="clearBtn" title="Очистить чат">🗑</button>
+    <button type="submit" id="sendBtn">➤</button>
   </form>
   <div class="chat-tools">
-    <span id="modeLabel">локальный режим</span>
-    <button id="apiToggle">подключить сервер</button>
+    <button id="toggleApiPanel">API панель</button>
   </div>
   <div class="api-panel" id="apiPanel">
-    <input type="url" id="apiUrl" placeholder="https://ваш-сервер.onrender.com">
-    <input type="email" id="email" placeholder="user@test.ru">
-    <input type="password" id="password" placeholder="Пароль (от 8 символов)">
+    <p class="api-note">Настройки API (учебный проект)</p>
     <div class="row">
-      <button class="btn-mini" id="registerBtn">Регистрация</button>
-      <button class="btn-mini" id="loginBtn">Войти</button>
-      <button class="btn-mini" id="saveUrlBtn">Сохранить адрес</button>
-      <button class="btn-mini" id="logoutBtn">Выйти</button>
+      <input type="text" id="apiUrl" placeholder="URL API">
+      <input type="text" id="apiKey" placeholder="API Key">
     </div>
-    <p class="api-note" id="apiNote">Без адреса сервера бот работает локально, в странице.</p>
+    <button class="btn-mini">Сохранить</button>
   </div>
 </div>
-
-<button class="chat-fab" id="chatFab" title="Открыть чат поддержки">💬<span class="dot"></span></button>
+<button class="chat-fab" id="chatFab">💬</button>
 
 <script>
-"use strict";
-
-/* ---------- Товары ---------- */
-const products = [
-  { id: 1, title: "Беспроводные наушники Pro", price: 4990, img: "https://placehold.co/300x200/1a2340/4f8cff?text=Headphones" },
-  { id: 2, title: "Умная колонка Mini", price: 3290, img: "https://placehold.co/300x200/1a2340/8a5cff?text=Speaker" },
-  { id: 3, title: "Фитнес-браслет Active", price: 1990, img: "https://placehold.co/300x200/1a2340/4f8cff?text=Band" },
-  { id: 4, title: "Чехол для смартфона Premium", price: 890, img: "https://placehold.co/300x200/1a2340/8a5cff?text=Case" },
-  { id: 5, title: "Пауэрбанк 20000 mAh", price: 2490, img: "https://placehold.co/300x200/1a2340/4f8cff?text=Powerbank" },
-  { id: 6, title: "Кабель USB-C 2м", price: 490, img: "https://placehold.co/300x200/1a2340/8a5cff?text=Cable" },
-];
-
-function renderProducts() {
-  const grid = document.getElementById("productsGrid");
-  grid.innerHTML = products.map(p => `
-    <div class="product-card">
-      <img src="${p.img}" alt="${p.title}" class="product-img" loading="lazy">
-      <h3 class="product-title">\${p.title}</h3>
-      <div class="product-price">\${p.price.toLocaleString()} ₽</div>
-      <div class="product-actions">
-        <button class="btn-sm btn-primary" onclick="addToCart(\${p.id})">В корзину</button>
-        <button class="btn-sm btn-outline">Подробнее</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-window.addToCart = function(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  const chatBody = document.getElementById("chatBody");
-  const div = document.createElement("div");
-  div.className = "msg msg-user";
-  div.textContent = `Хочу купить: ${p.title} за ${p.price} ₽`;
-  chatBody.appendChild(div);
-  chatBody.scrollTop = chatBody.scrollHeight;
-  document.getElementById("msgInput").value = "";
-  // Эмуляция ответа бота
-  setTimeout(() => {
-    const divB = document.createElement("div");
-    divB.className = "msg msg-bot";
-    divB.textContent = `Отличный выбор! Товар «\${p.title}» добавлен в корзину. Хотите оформить заказ или посмотреть другие товары?`;
-    chatBody.appendChild(divB);
-    chatBody.scrollTop = chatBody.scrollHeight;
-  }, 700 + Math.random() * 700);
-};
-
-/* ---------- Авторизация ---------- */
-const authOverlay = document.getElementById("authOverlay");
-const authForm = document.getElementById("authForm");
-const authTitle = document.getElementById("authTitle");
-const authSwitch = document.getElementById("authSwitch");
-const switchToLogin = document.getElementById("switchToLogin");
-const authClose = document.getElementById("authClose");
-const authError = document.getElementById("authError");
-
-let isRegisterMode = false;
-
-function showAuth(force = false) {
-  const token = localStorage.getItem("authToken");
-  if (token && !force) return;
-  authOverlay.classList.add("show");
-  isRegisterMode = false;
-  authTitle.textContent = "Вход в аккаунт";
-  authSwitch.style.display = "block";
-  authError.style.display = "none";
-  document.getElementById("authEmail").value = "";
-  document.getElementById("authPassword").value = "";
-}
-
-function toggleAuthMode() {
-  isRegisterMode = !isRegisterMode;
-  if (isRegisterMode) {
-    authTitle.textContent = "Регистрация";
-    authSwitch.style.display = "none";
-    document.getElementById("toggleAuthMode").textContent = "Войти";
-  } else {
-    authTitle.textContent = "Вход в аккаунт";
-    authSwitch.style.display = "block";
-    document.getElementById("toggleAuthMode").textContent = "Регистрация";
-  }
-  authError.style.display = "none";
-}
-
-function closeAuth() {
-  authOverlay.classList.remove("show");
-}
-
-authClose.addEventListener("click", closeAuth);
-authForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
+  const authOverlay = document.getElementById('authOverlay');
+  const authForm = document.getElementById('authForm');
+  const authTitle = document.getElementById('authTitle');
+  const authSwitch = document.getElementById('authSwitch');
+  const switchToLogin = document.getElementById('switchToLogin');
+  const toggleAuthMode = document.getElementById('toggleAuthMode');
+  const authClose = document.getElementById('authClose');
+  const authError = document.getElementById('authError');
   
-  if (!email || !password) {
-    authError.textContent = "Заполните все поля";
-    authError.style.display = "block";
-    return;
+  let isLoginMode = true;
+
+  function checkAuth() {
+    const token = localStorage.getItem('shop_token');
+    if (!token) {
+      authOverlay.classList.add('show');
+    }
   }
 
-  if (isRegisterMode) {
-    // Простая эмуляция регистрации
-    const users = JSON.parse(localStorage.getItem("users") || "");
-    if (users.find(u => u.email === email)) {
-      authError.textContent = "Пользователь с таким email уже существует";
-      authError.style.display = "block";
-      return;
-    }
-    users.push({ email, password });
-    localStorage.setItem("users", JSON.stringify(users));
-    authError.textContent = "Регистрация успешна! Теперь войдите.";
-    authError.style.display = "block";
-    toggleAuthMode();
-  } else {
-    // Простая эмуляция входа
-    const users = JSON.parse(localStorage.getItem("users") || "");
-    const user = users.find(u => u.email === email && u.password === password);
-    if (!user) {
-      authError.textContent = "Неверный email или пароль";
-      authError.style.display = "block";
-      return;
-    }
-    localStorage.setItem("authToken", btoa(email));
-    closeAuth();
+  function toggleMode() {
+    isLoginMode = !isLoginMode;
+    authTitle.textContent = isLoginMode ? 'Вход в аккаунт' : 'Регистрация';
+    toggleAuthMode.textContent = isLoginMode ? 'Регистрация' : 'Войти';
+    authSwitch.style.display = isLoginMode ? 'block' : 'none';
+    authError.style.display = 'none';
   }
-});
 
-switchToLogin.addEventListener("click", toggleAuthMode);
+  function closeAuth() {
+    authOverlay.classList.remove('show');
+    authError.style.display = 'none';
+  }
 
-/* ---------- Бот ---------- */
-const Bot = (() => {
-  const rules = [
-    [/(привет|здравствуй|добрый (день|вечер|утро)|hi|hello)/, "Здравствуйте! Я бот поддержки ShopSupport. Хотите посмотреть товары или узнать про доставку?"],
-    [/(мои заказы|список заказов|заказ)/, "Заказы и их статусы — в разделе «Мои заказы» личного кабинета. Отмена доступна, пока заказ не отправлен."],
-    [/(статус|где).*(заказ|посылк|товар|покупк)/, "Статус заказа: «Собирается — Отправлен — В пути — Доставлен». Видно в разделе «Мои заказы»."],
-    [/доставк/, "Доставка: курьером по Москве 1–2 дня (399 ₽, от 5000 ₽ бесплатно), в регионы 3–7 дней (299 ₽), в пункты выдачи от 2 дней (149 ₽)."],
-    [/(оплат|карт|сбп|наличн)/, "Принимаем карты Мир/Visa/Mastercard, СБП и наличные при получении. Списание — только после подтверждения заказа."],
-    [/(возврат|верну|обмен)/, "Возврат — в течение 14 дней при сохранённых чеке и упаковке. Заявка в разделе «Возвраты», деньги вернутся за 3–5 рабочих дней."],
-    [/(промокод|скидк|купон)/, "Промокоды — в разделе «Акции». Сейчас действует SHOP10: скидка 10%."],
-    [/(оператор|человек|менеджер|консультант)/, "Подключаю оператора: support@shop.example или 8-800-000-00-00, ежедневно с 9:00 до 21:00."],
-    [/(спасибо|благодар)/, "Пожалуйста! Рады помочь 🙂"],
-    [/(пока|до свидания|прощай)/, "До свидания! Приятных покупок."],
-  ];
-  const fallback = "Извините, я не понял вопрос. Переформулируйте или напишите «оператор», чтобы связаться со специалистом.";
-  return {
-    reply(text) {
-      const t = text.toLowerCase();
-      for (const [re, ans] of rules) {
-        try { if (re.test(t)) return ans; } catch (e) { /* пропускаем битое правило */ }
+  authForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value;
+    const password = document.getElementById('authPassword').value;
+
+    if (isLoginMode) {
+      if (email && password) {
+        localStorage.setItem('shop_token', 'user_token_123');
+        closeAuth();
+      } else {
+        authError.textContent = 'Введите email и пароль';
+        authError.style.display = 'block';
       }
-      return fallback;
-    },
-  };
-})();
-
-/* ---------- API ---------- */
-const Api = (() => {
-  let token = localStorage.getItem("token") || "";
-  let sessionId = localStorage.getItem("sessionId") || "";
-  const baseUrl = () => (localStorage.getItem("apiUrl") || "").replace(/\/+\$/, "");
-
-  async function request(path, options = {}) {
-    const res = await fetch(baseUrl() + path, {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: "Bearer " + token } : {}),
-        ...(options.headers || {}),
-      },
-    });
-    if (!res.ok) {
-      let detail = "Ошибка сервера (" + res.status + ")";
-      try {
-        const j = await res.json();
-        if (j.detail) detail = typeof j.detail === "string" ? j.detail : "Ошибка валидации данных";
-      } catch (e) { /* остаётся общий текст */ }
-      const err = new Error(detail);
-      err.status = res.status;
-      throw err;
+    } else {
+      if (email && password) {
+        localStorage.setItem('shop_token', 'user_token_123');
+        closeAuth();
+      } else {
+        authError.textContent = 'Введите email и пароль';
+        authError.style.display = 'block';
+      }
     }
-    return res.json();
+  });
+
+  switchToLogin.addEventListener('click', toggleMode);
+  toggleAuthMode.addEventListener('click', toggleMode);
+  authClose.addEventListener('click', closeAuth);
+  authOverlay.addEventListener('click', (e) => {
+    if (e.target === authOverlay) closeAuth();
+  });
+
+  const productsGrid = document.getElementById('productsGrid');
+  const productsData = [
+    {
+      id: 1,
+      title: 'Беспроводные наушники ProMax',
+      price: 12990,
+      img: 'https://placehold.co/300x200/4f8cff/fff?text=Headphones'
+    },
+    {
+      id: 2,
+      title: 'Смарт-часы UltraFit',
+      price: 8490,
+      img: 'https://placehold.co/300x200/8a5cff/fff?text=Watch'
+    },
+    {
+      id: 3,
+      title: 'Фитнес-браслет ActiveBand',
+      price: 2990,
+      img: 'https://placehold.co/300x200/4f8cff/fff?text=Band'
+    },
+    {
+      id: 4,
+      title: 'Умная колонка MiniSound',
+      price: 5490,
+      img: 'https://placehold.co/300x200/8a5cff/fff?text=Speaker'
+    },
+    {
+      id: 5,
+      title: 'Пауэрбанк 20000 mAh',
+      price: 3490,
+      img: 'https://placehold.co/300x200/4f8cff/fff?text=Powerbank'
+    },
+    {
+      id: 6,
+      title: 'Кабель USB-C 2м',
+      price: 990,
+      img: 'https://placehold.co/300x200/8a5cff/fff?text=Cable'
+    }
+  ];
+
+  function renderProducts() {
+    productsGrid.innerHTML = productsData.map(p => `
+      <div class="product-card">
+        <img src="${p.img}" alt="${p.title}" class="product-img" loading="lazy">
+        <h3 class="product-title">\${p.title}</h3>
+        <div class="product-price">\${p.price.toLocaleString()} ₽</div>
+        <div class="product-actions">
+          <button class="btn-sm btn-primary">В корзину</button>
+          <button class="btn-sm btn-outline">Подробнее</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  
+  const chatWidget = document.getElementById('chatWidget');
+  const chatFab = document.getElementById('chatFab');
+  const closeChatBtn = document.getElementById('closeChatBtn');
+  const chatForm = document.getElementById('chatForm');
+  const msgInput = document.getElementById('msgInput');
+  const chatBody = document.getElementById('chatBody');
+  const typing = document.getElementById('typing');
+  const sendBtn = document.getElementById('sendBtn');
+
+  function openChat() {
+    chatWidget.classList.add('open');
+    msgInput.focus();
   }
 
-  return {
-    get enabled() { return baseUrl() !== ""; },
-    get hasToken() { return !!token; },
-    setApiUrl(v) { localStorage.setItem("apiUrl", v.trim()); },
-    getApiUrl() { return baseUrl(); },
-    async register(email, password) {
-      await request("/auth/register", { method: "POST", body: JSON.stringify({ email, password }) });
-    },
-    async login(email, password) {
-      const data = await request("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
-      token = data.access_token;
-      sessionId = "";
-      localStorage.setItem("token", token);
-    },
-    async createSession() {
-      const s = await request("/chat/session", { method: "POST" });
-      sessionId = String(s.id);
-      localStorage.setItem("sessionId", sessionId);
-      return sessionId;
-    },
-    async sendMessage(text) {
-      if (!sessionId) await this.createSession();
-      const m = await request("/chat/message?session_id=" + sessionId, { method: "POST", body: JSON.stringify({ text }) });
-      return m.text;
-    },
-    async history() { return request("/chat/history/" + sessionId); },
-    logout() {
-      token = ""; sessionId = "";
-      localStorage.removeItem("token"); localStorage.removeItem("sessionId");
-    },
-  };
-})();
+  function closeChat() {
+    chatWidget.classList.remove('open');
+  }
 
-/* ---------- Чат ---------- */
-const Chat = (() => {
-  const els = {
-    widget: document.getElementById("chatWidget"),
-    fab: document.getElementById("chatFab"),
-    close: document.getElementById("closeChatBtn"),
-    body: document.getElementById("chatBody"),
-    typing: document.getElementById("typing"),
-    form: document.getElementById("chatForm"),
-    input: document.getElementById("msgInput"),
-    send: document.getElementById("sendBtn"),
-    clear: document.getElementById("clearBtn"),
-    modeLabel: document.getElementById("modeLabel"),
-    apiToggle: document.getElementById("apiToggle"),
-    apiPanel: document.getElementById("apiPanel"),
-    apiUrl: document.getElementById("apiUrl"),
-    email: document.getElementById("email"),
-    password: document.getElementById("password"),
-    apiNote: document.getElementById("apiNote"),
-    openButtons: [
-      document.getElementById("headerChatBtn"),
-      document.getElementById("heroChatBtn"),
-    ],
-  };
-  const STORE_KEY = "chatHistory";
-  let messages = ;
-  try { messages = JSON.parse(localStorage.getItem(STORE_KEY) || ""); } catch (e) { messages = ; }
-  let busy = false;
-  let unread = true;
+  function addMessage(text, sender) {
+    const msg = document.createElement('div');
+    msg.className = `msg msg-\${sender}`;
+    msg.textContent = text;
+    chatBody.appendChild(msg);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
 
-  const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(messages));
+  function showTyping() {
+    typing.classList.add('show');
+    setTimeout(() => typing.classList.remove('show'), 1500);
+  }
 
-  function addMessage(sender, text) {
-    const div = document.createElement("div");
-    div.className = "msg msg-" + (sender === "user" ? "user"
+  function sendResponse(userMsg) {
+    showTyping();
+    setTimeout(() => {
+      let response = '';
+      const lower = userMsg.toLowerCase();
+      if (lower.includes('товары') || lower.includes('каталог')) {
+        response = 'В нашем каталоге есть наушники, часы, фитнес-браслеты, колонки и аксессуары. Хотите посмотреть подборку?';
+      } else if (lower.includes('оператор')) {
+        response = 'Подключаю оператора: support@shop.example или 8-800-000-00-00, ежедневно с 9:00 до 21:00.';
+      } else if (lower.includes('привет') || lower.includes('здравствуй')) {
+        response = 'Привет! Я бот ShopSupport. Чем могу помочь?';
+      } else if (lower.includes('заказ') || lower.includes('статус')) {
+        response = 'Напишите номер заказа, и я проверю его статус. Или посмотрите в личном кабинете.';
+      } else {
+        response = 'Извините, я не понял вопрос. Переформулируйте или напишите «оператор», чтобы связаться со специалистом.';
+      }
+      addMessage(response, 'bot');
+    }, 1200);
+  }
+
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = msgInput.value.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    msgInput.value = '';
+    sendResponse(text);
+  });
+
+  chatFab.addEventListener('click', openChat);
+  closeChatBtn.addEventListener('click', closeChat);
+  
+  document.querySelectorAll('#headerChatBtn, #heroChatBtn').forEach(btn => {
+    btn.addEventListener('click', openChat);
+  });
+
+  checkAuth();
+  renderProducts();
+</script>
+</body>
+</html>
