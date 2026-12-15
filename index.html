@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShopSupport — интернет-магазин с живой поддержкой</title>
 <style>
-  /* ---------- CSS-переменные ---------- */
   :root {
     --bg: #0d1220;
     --bg-2: #131a2e;
@@ -35,7 +34,6 @@
     overflow-x: hidden;
   }
 
-  /* ---------- Декоративный фон ---------- */
   .bg-glow {
     position: fixed;
     inset: 0;
@@ -46,7 +44,6 @@
       radial-gradient(500px 500px at 50% 90%, rgba(79,140,255,.08), transparent);
   }
 
-  /* ---------- Шапка ---------- */
   .site-header {
     position: sticky;
     top: 0;
@@ -81,7 +78,6 @@
     place-items: center;
     font-size: 1.1rem;
   }
-  .logo span em { color: var(--accent); font-style: normal; }
   .nav { display: flex; gap: 6px; }
   .nav a {
     color: var(--muted);
@@ -107,14 +103,12 @@
   }
   .btn:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); }
   .btn:active { transform: scale(.97); }
-  .btn:disabled { opacity: .5; cursor: not-allowed; }
   .btn-ghost {
     background: transparent;
     border: 1px solid rgba(255,255,255,.2);
   }
   .btn-ghost:hover { background: rgba(255,255,255,.07); box-shadow: none; }
 
-  /* ---------- Контент ---------- */
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   section { padding: 72px 0; }
 
@@ -176,6 +170,72 @@
   .card h3 { margin-bottom: 8px; font-size: 1.08rem; }
   .card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
 
+  /* Товары */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(79,140,255,.4);
+  }
+  .product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: #131a2e;
+  }
+  .product-title {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .product-price {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+  .product-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sm {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: filter .2s, transform .1s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: scale(1.02); }
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--muted);
+  }
+  .btn-outline:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
   .steps { counter-reset: step; }
   .step {
     display: flex;
@@ -202,7 +262,6 @@
   .step h4 { margin-bottom: 4px; }
   .step p { color: var(--muted); font-size: .93rem; line-height: 1.55; }
 
-  /* ---------- Футер ---------- */
   .site-footer {
     border-top: 1px solid rgba(255,255,255,.07);
     padding: 28px 0;
@@ -211,7 +270,6 @@
     font-size: .82rem;
   }
 
-  /* ---------- Анимации ---------- */
   @keyframes rise {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -234,7 +292,7 @@
     50% { box-shadow: 0 0 0 12px transparent; }
   }
 
-  /* ---------- Плавающая кнопка и окно бота ---------- */
+  /* Чат */
   .chat-fab {
     position: fixed;
     right: 22px;
@@ -368,7 +426,6 @@
     font-size: .95rem;
   }
   .chat-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-  .chat-form input.shake { animation: shake .35s; border-color: var(--danger); }
   .chat-form button {
     padding: 11px 15px;
     border: none;
@@ -435,7 +492,96 @@
   .api-panel .btn-mini:hover { background: rgba(255,255,255,.08); }
   .api-note { color: var(--muted); margin-top: 6px; font-size: .72rem; }
 
-  /* ---------- Адаптивность ---------- */
+  /* Модальное окно авторизации */
+  .auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    backdrop-filter: blur(4px);
+    transition: opacity .3s, visibility .3s;
+  }
+  .auth-overlay.show { opacity: 1; visibility: visible; }
+  .auth-modal {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    transform: scale(.95);
+    transition: transform .3s;
+  }
+  .auth-overlay.show .auth-modal { transform: scale(1); }
+  .auth-title {
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .auth-form { display: flex; flex-direction: column; gap: 16px; }
+  .auth-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: var(--bg-2);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+  }
+  .auth-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .auth-actions { display: flex; gap: 12px; }
+  .auth-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .2s, transform .1s;
+  }
+  .auth-btn:hover { filter: brightness(1.1); transform: scale(1.02); }
+  .auth-btn.secondary {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--muted);
+  }
+  .auth-btn.secondary:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+  .auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--muted);
+  }
+  .auth-switch a {
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .auth-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .auth-close:hover { color: var(--text); }
+
   @media (max-width: 640px) {
     .nav { display: none; }
     section { padding: 48px 0; }
@@ -453,6 +599,26 @@
 <body>
 <div class="bg-glow"></div>
 
+<!-- Модальное окно авторизации -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-modal">
+    <button class="auth-close" id="authClose">&times;</button>
+    <h2 class="auth-title" id="authTitle">Вход в аккаунт</h2>
+    <form class="auth-form" id="authForm">
+      <input type="email" id="authEmail" class="auth-input" placeholder="Email" required>
+      <input type="password" id="authPassword" class="auth-input" placeholder="Пароль" required>
+      <div class="auth-actions">
+        <button type="submit" class="auth-btn">Войти</button>
+        <button type="button" class="auth-btn secondary" id="toggleAuthMode">Регистрация</button>
+      </div>
+    </form>
+    <div class="auth-switch" id="authSwitch">
+      Уже есть аккаунт? <a id="switchToLogin">Войти</a>
+    </div>
+    <p id="authError" class="auth-switch" style="color: var(--danger); display: none;"></p>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="#">
@@ -461,6 +627,7 @@
     </a>
     <nav class="nav">
       <a href="#features">Возможности</a>
+      <a href="#products">Товары</a>
       <a href="#how">Как работает</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -475,7 +642,7 @@
     <p>Наш чат-бот поддержки знает всё о заказах, доставке, оплате и возврате. Не нужно ждать оператора — большинство вопросов решаются прямо в диалоге.</p>
     <div class="hero-actions">
       <button class="btn" id="heroChatBtn">💬 Открыть чат</button>
-      <a class="btn btn-ghost" href="#features">Что умеет бот</a>
+      <a class="btn btn-ghost" href="#products">Каталог товаров</a>
     </div>
   </section>
 
@@ -487,6 +654,14 @@
       <div class="card"><div class="icon">🚚</div><h3>Доставка</h3><p>Сроки и стоимость курьерской доставки, пункты выдачи, отправка по регионам.</p></div>
       <div class="card"><div class="icon">💳</div><h3>Оплата</h3><p>Карты, СБП, наличные при получении. Когда списываются деньги и как вернуть.</p></div>
       <div class="card"><div class="icon">↩️</div><h3>Возврат</h3><p>Условия возврата в течение 14 дней и сроки поступления денег на карту.</p></div>
+    </div>
+  </section>
+
+  <section id="products" class="container">
+    <h2 class="section-title">Популярные товары</h2>
+    <p class="section-sub">Выбирайте и добавляйте в корзину — бот поможет с оформлением</p>
+    <div class="product-grid" id="productsGrid">
+      <!-- Товары будут добавлены JS -->
     </div>
   </section>
 
@@ -552,10 +727,137 @@
 <script>
 "use strict";
 
-/* ---------- Модуль Bot: локальная логика ответов ---------- */
+/* ---------- Товары ---------- */
+const products = [
+  { id: 1, title: "Беспроводные наушники Pro", price: 4990, img: "https://placehold.co/300x200/1a2340/4f8cff?text=Headphones" },
+  { id: 2, title: "Умная колонка Mini", price: 3290, img: "https://placehold.co/300x200/1a2340/8a5cff?text=Speaker" },
+  { id: 3, title: "Фитнес-браслет Active", price: 1990, img: "https://placehold.co/300x200/1a2340/4f8cff?text=Band" },
+  { id: 4, title: "Чехол для смартфона Premium", price: 890, img: "https://placehold.co/300x200/1a2340/8a5cff?text=Case" },
+  { id: 5, title: "Пауэрбанк 20000 mAh", price: 2490, img: "https://placehold.co/300x200/1a2340/4f8cff?text=Powerbank" },
+  { id: 6, title: "Кабель USB-C 2м", price: 490, img: "https://placehold.co/300x200/1a2340/8a5cff?text=Cable" },
+];
+
+function renderProducts() {
+  const grid = document.getElementById("productsGrid");
+  grid.innerHTML = products.map(p => `
+    <div class="product-card">
+      <img src="${p.img}" alt="${p.title}" class="product-img" loading="lazy">
+      <h3 class="product-title">\${p.title}</h3>
+      <div class="product-price">\${p.price.toLocaleString()} ₽</div>
+      <div class="product-actions">
+        <button class="btn-sm btn-primary" onclick="addToCart(\${p.id})">В корзину</button>
+        <button class="btn-sm btn-outline">Подробнее</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.addToCart = function(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const chatBody = document.getElementById("chatBody");
+  const div = document.createElement("div");
+  div.className = "msg msg-user";
+  div.textContent = `Хочу купить: ${p.title} за ${p.price} ₽`;
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  document.getElementById("msgInput").value = "";
+  // Эмуляция ответа бота
+  setTimeout(() => {
+    const divB = document.createElement("div");
+    divB.className = "msg msg-bot";
+    divB.textContent = `Отличный выбор! Товар «\${p.title}» добавлен в корзину. Хотите оформить заказ или посмотреть другие товары?`;
+    chatBody.appendChild(divB);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }, 700 + Math.random() * 700);
+};
+
+/* ---------- Авторизация ---------- */
+const authOverlay = document.getElementById("authOverlay");
+const authForm = document.getElementById("authForm");
+const authTitle = document.getElementById("authTitle");
+const authSwitch = document.getElementById("authSwitch");
+const switchToLogin = document.getElementById("switchToLogin");
+const authClose = document.getElementById("authClose");
+const authError = document.getElementById("authError");
+
+let isRegisterMode = false;
+
+function showAuth(force = false) {
+  const token = localStorage.getItem("authToken");
+  if (token && !force) return;
+  authOverlay.classList.add("show");
+  isRegisterMode = false;
+  authTitle.textContent = "Вход в аккаунт";
+  authSwitch.style.display = "block";
+  authError.style.display = "none";
+  document.getElementById("authEmail").value = "";
+  document.getElementById("authPassword").value = "";
+}
+
+function toggleAuthMode() {
+  isRegisterMode = !isRegisterMode;
+  if (isRegisterMode) {
+    authTitle.textContent = "Регистрация";
+    authSwitch.style.display = "none";
+    document.getElementById("toggleAuthMode").textContent = "Войти";
+  } else {
+    authTitle.textContent = "Вход в аккаунт";
+    authSwitch.style.display = "block";
+    document.getElementById("toggleAuthMode").textContent = "Регистрация";
+  }
+  authError.style.display = "none";
+}
+
+function closeAuth() {
+  authOverlay.classList.remove("show");
+}
+
+authClose.addEventListener("click", closeAuth);
+authForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  
+  if (!email || !password) {
+    authError.textContent = "Заполните все поля";
+    authError.style.display = "block";
+    return;
+  }
+
+  if (isRegisterMode) {
+    // Простая эмуляция регистрации
+    const users = JSON.parse(localStorage.getItem("users") || "");
+    if (users.find(u => u.email === email)) {
+      authError.textContent = "Пользователь с таким email уже существует";
+      authError.style.display = "block";
+      return;
+    }
+    users.push({ email, password });
+    localStorage.setItem("users", JSON.stringify(users));
+    authError.textContent = "Регистрация успешна! Теперь войдите.";
+    authError.style.display = "block";
+    toggleAuthMode();
+  } else {
+    // Простая эмуляция входа
+    const users = JSON.parse(localStorage.getItem("users") || "");
+    const user = users.find(u => u.email === email && u.password === password);
+    if (!user) {
+      authError.textContent = "Неверный email или пароль";
+      authError.style.display = "block";
+      return;
+    }
+    localStorage.setItem("authToken", btoa(email));
+    closeAuth();
+  }
+});
+
+switchToLogin.addEventListener("click", toggleAuthMode);
+
+/* ---------- Бот ---------- */
 const Bot = (() => {
   const rules = [
-    [/(привет|здравствуй|добрый (день|вечер|утро)|hi|hello)/, "Здравствуйте! Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или возврат."],
+    [/(привет|здравствуй|добрый (день|вечер|утро)|hi|hello)/, "Здравствуйте! Я бот поддержки ShopSupport. Хотите посмотреть товары или узнать про доставку?"],
     [/(мои заказы|список заказов|заказ)/, "Заказы и их статусы — в разделе «Мои заказы» личного кабинета. Отмена доступна, пока заказ не отправлен."],
     [/(статус|где).*(заказ|посылк|товар|покупк)/, "Статус заказа: «Собирается — Отправлен — В пути — Доставлен». Видно в разделе «Мои заказы»."],
     [/доставк/, "Доставка: курьером по Москве 1–2 дня (399 ₽, от 5000 ₽ бесплатно), в регионы 3–7 дней (299 ₽), в пункты выдачи от 2 дней (149 ₽)."],
@@ -578,11 +880,11 @@ const Bot = (() => {
   };
 })();
 
-/* ---------- Модуль Api: работа с сервером ---------- */
+/* ---------- API ---------- */
 const Api = (() => {
   let token = localStorage.getItem("token") || "";
   let sessionId = localStorage.getItem("sessionId") || "";
-  const baseUrl = () => (localStorage.getItem("apiUrl") || "").replace(/\/+$/, "");
+  const baseUrl = () => (localStorage.getItem("apiUrl") || "").replace(/\/+\$/, "");
 
   async function request(path, options = {}) {
     const res = await fetch(baseUrl() + path, {
@@ -639,7 +941,7 @@ const Api = (() => {
   };
 })();
 
-/* ---------- Модуль Chat: окно чата и взаимодействие ---------- */
+/* ---------- Чат ---------- */
 const Chat = (() => {
   const els = {
     widget: document.getElementById("chatWidget"),
@@ -664,8 +966,8 @@ const Chat = (() => {
     ],
   };
   const STORE_KEY = "chatHistory";
-  let messages = [];
-  try { messages = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) { messages = []; }
+  let messages = ;
+  try { messages = JSON.parse(localStorage.getItem(STORE_KEY) || ""); } catch (e) { messages = ; }
   let busy = false;
   let unread = true;
 
@@ -673,160 +975,4 @@ const Chat = (() => {
 
   function addMessage(sender, text) {
     const div = document.createElement("div");
-    div.className = "msg msg-" + (sender === "user" ? "user" : "bot");
-    div.textContent = text;
-    els.body.appendChild(div);
-    els.body.scrollTop = els.body.scrollHeight;
-  }
-
-  function render() {
-    els.body.innerHTML = "";
-    if (!messages.length) {
-      addMessage("bot", "Здравствуйте! 👋 Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или возврат.");
-    }
-    messages.forEach(m => addMessage(m.sender, m.text));
-  }
-
-  function shake() {
-    els.input.classList.remove("shake");
-    void els.input.offsetWidth; // перезапуск CSS-анимации
-    els.input.classList.add("shake");
-  }
-
-  function setBusy(state) {
-    busy = state;
-    els.send.disabled = state;
-    els.input.disabled = state;
-    els.typing.classList.toggle("show", state);
-  }
-
-  function updateMode() {
-    if (!Api.enabled) {
-      els.modeLabel.textContent = "локальный режим";
-      els.apiNote.textContent = "Без адреса сервера бот работает локально, в странице.";
-    } else if (Api.hasToken) {
-      els.modeLabel.textContent = "режим API-сервера";
-      els.apiNote.textContent = "Подключено к серверу: " + Api.getApiUrl();
-    } else {
-      els.modeLabel.textContent = "сервер указан, нужен вход";
-      els.apiNote.textContent = "Введите логин и пароль, чтобы писать через сервер.";
-    }
-    els.apiUrl.value = Api.getApiUrl();
-  }
-
-  async function handleSend() {
-    const text = els.input.value.trim();
-    if (!text) { shake(); els.input.focus(); return; }
-    if (busy) return;
-
-    messages.push({ sender: "user", text });
-    addMessage("user", text);
-    save();
-    els.input.value = "";
-    setBusy(true);
-
-    let reply = "";
-    try {
-      if (!Api.enabled) {
-        await new Promise(r => setTimeout(r, 700 + Math.random() * 700));
-        reply = Bot.reply(text);
-      } else if (Api.hasToken) {
-        reply = await Api.sendMessage(text);
-      } else {
-        reply = "Сервер указан, но вы не вошли. Откройте «подключить сервер» и войдите или очистите адрес.";
-      }
-    } catch (err) {
-      reply = "⚠ Не удалось получить ответ от сервера: " + err.message + ". Переключаюсь на локальный бот.";
-    } finally {
-      setBusy(false);
-    }
-
-    messages.push({ sender: "bot", text: reply });
-    addMessage("bot", reply);
-    save();
-    els.input.focus();
-  }
-
-  function openWidget() {
-    els.widget.classList.add("open");
-    unread = false;
-    els.fab.querySelector(".dot").style.display = "none";
-    setTimeout(() => els.input.focus(), 300);
-  }
-
-  function toggleWidget() {
-    if (els.widget.classList.contains("open")) {
-      els.widget.classList.remove("open");
-    } else {
-      openWidget();
-    }
-  }
-
-  function bind() {
-    els.fab.addEventListener("click", toggleWidget);
-    els.close.addEventListener("click", () => els.widget.classList.remove("open"));
-    els.openButtons.forEach(btn => btn && btn.addEventListener("click", openWidget));
-
-    els.form.addEventListener("submit", (e) => { e.preventDefault(); handleSend(); });
-    els.clear.addEventListener("click", () => { messages = []; save(); render(); });
-
-    els.apiToggle.addEventListener("click", () => els.apiPanel.classList.toggle("open"));
-    document.getElementById("saveUrlBtn").addEventListener("click", () => {
-      Api.setApiUrl(els.apiUrl.value);
-      updateMode();
-    });
-    document.getElementById("registerBtn").addEventListener("click", async () => {
-      try {
-        await Api.register(els.email.value.trim(), els.password.value);
-        els.apiNote.textContent = "Регистрация прошла, теперь войдите.";
-      } catch (err) { els.apiNote.textContent = "Ошибка регистрации: " + err.message; }
-    });
-    document.getElementById("loginBtn").addEventListener("click", async () => {
-      try {
-        await Api.login(els.email.value.trim(), els.password.value);
-        await Api.createSession().catch(() => {});
-        updateMode();
-        els.apiNote.textContent = "Вход выполнен ✅";
-      } catch (err) { els.apiNote.textContent = "Ошибка входа: " + err.message; }
-    });
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      Api.logout();
-      updateMode();
-    });
-
-    // Закрытие по клавише Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") els.widget.classList.remove("open");
-    });
-  }
-
-  function restoreFromServer() {
-    if (!Api.enabled || !Api.hasToken) return;
-    Api.history()
-      .then(h => {
-        if (Array.isArray(h.messages) && h.messages.length) {
-          messages = h.messages.map(m => ({ sender: m.sender, text: m.text }));
-          save();
-          render();
-        }
-      })
-      .catch(() => { /* сервер недоступен — остаёмся на локальной истории */ });
-  }
-
-  return {
-    init() {
-      bind();
-      render();
-      updateMode();
-      restoreFromServer();
-      // Первый визит: приветственная плашка над кнопкой не нужна — приветствие уже в чате,
-      // но подсветим кнопку, пока пользователь не открыл чат
-      setTimeout(() => { if (unread) { /* красная точка уже видна */ } }, 100);
-    },
-  };
-})();
-
-Chat.init();
-</script>
-</body>
-</html>
+    div.className = "msg msg-" + (sender === "user" ? "user"
