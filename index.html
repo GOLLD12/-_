@@ -3,80 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopSupport — интернет-магазин</title>
+<title>ShopSupport — интернет-магазин с живой поддержкой</title>
 <style>
   :root {
     --bg: #0d1220;
+    --bg-2: #131a2e;
     --panel: #1a2340;
     --panel-2: #232e52;
     --accent: #4f8cff;
     --accent-2: #8a5cff;
+    --accent-glow: rgba(79, 140, 255, .35);
     --text: #eef2ff;
     --muted: #9aa7c7;
     --danger: #ff5c6c;
     --radius: 16px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+    --font: 'Segoe UI', Tahoma, sans-serif;
+    --fs-h1: clamp(1.8rem, 4vw, 3rem);
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
+    --transition: .25s ease;
   }
 
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 40px;
-    background: rgba(13, 18, 32, 0.9);
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+  }
+
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(79,140,255,.18), transparent),
+      radial-gradient(700px 500px at 85% 25%, rgba(138,92,255,.15), transparent),
+      radial-gradient(500px 500px at 50% 90%, rgba(79,140,255,.08), transparent);
+  }
+
+  /* ---------- Шапка ---------- */
+  .site-header {
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(13, 18, 32, .78);
+    border-bottom: 1px solid rgba(255,255,255,.07);
   }
-  .logo { font-weight: 800; color: var(--accent); font-size: 1.2rem; }
-  nav a {
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+  }
+  .logo span em { color: var(--accent); font-style: normal; }
+  .nav { display: flex; gap: 6px; }
+  .nav a {
     color: var(--muted);
     text-decoration: none;
-    margin: 0 15px;
-    font-size: 0.95rem;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: color var(--transition), background var(--transition);
   }
-  nav a:hover { color: var(--text); }
+  .nav a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .btn:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); }
+  .btn:active { transform: scale(.97); }
+  .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); }
+  .btn-ghost:hover { background: rgba(255,255,255,.07); box-shadow: none; }
   .cart-btn {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
     border: none;
-    padding: 9px 20px;
+    padding: 11px 20px;
     border-radius: 50px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-family: var(--font);
+    font-size: .95rem;
+    transition: transform var(--transition), filter var(--transition);
   }
-  .cart-btn:hover { filter: brightness(1.15); }
+  .cart-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
 
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px 80px;
+  /* ---------- Контент ---------- */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0; }
+
+  .hero { text-align: center; padding: 90px 0 70px; }
+  .hero .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(138,92,255,.4);
+    color: var(--accent-2);
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
   }
-  h1 { text-align: center; margin-bottom: 40px; }
+  .hero h1 { font-size: var(--fs-h1); line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p { max-width: 560px; margin: 0 auto 30px; color: var(--muted); font-size: 1.1rem; line-height: 1.6; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-  .products-grid {
+  .section-title { text-align: center; font-size: 1.9rem; margin-bottom: 10px; }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 44px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    animation: rise .6s ease both;
+  }
+  .card:nth-child(2) { animation-delay: .08s; }
+  .card:nth-child(3) { animation-delay: .16s; }
+  .card:nth-child(4) { animation-delay: .24s; }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(79,140,255,.45);
+    box-shadow: 0 16px 40px var(--accent-glow);
+  }
+  .card .icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(79,140,255,.25), rgba(138,92,255,.25));
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+  .card h3 { margin-bottom: 8px; font-size: 1.08rem; }
+  .card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+  /* ---------- Товары ---------- */
+  .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 24px;
   }
   .product-card {
     background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,.06);
     border-radius: var(--radius);
     padding: 18px;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform var(--transition), border-color var(--transition);
   }
-  .product-card:hover { transform: translateY(-5px); border-color: rgba(79,140,255,0.4); }
+  .product-card:hover { transform: translateY(-5px); border-color: rgba(79,140,255,.4); }
   .product-img {
     width: 100%;
     height: 180px;
@@ -86,7 +207,7 @@
     margin-bottom: 14px;
   }
   .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .product-title { font-size: 1.05rem; margin-bottom: 8px; }
+  .product-title { font-size: 1.05rem; margin-bottom: 8px; line-height: 1.3; }
   .product-price { color: var(--accent); font-weight: 700; font-size: 1.15rem; margin-bottom: 14px; }
   .btn-add {
     margin-top: auto;
@@ -95,16 +216,55 @@
     border-radius: 10px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
-    font-size: 0.95rem;
+    font-size: .95rem;
+    font-family: var(--font);
     cursor: pointer;
+    transition: filter var(--transition), transform .1s;
   }
-  .btn-add:hover { filter: brightness(1.15); }
+  .btn-add:hover { filter: brightness(1.15); transform: scale(1.02); }
 
-  /* ---------- Корзина: открывается ПОВЕРХ сайта ---------- */
+  /* ---------- Шаги ---------- */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    max-width: 620px;
+    margin: 0 auto 26px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    flex: 0 0 40px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .step h4 { margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: .93rem; line-height: 1.55; }
+
+  /* ---------- Футер ---------- */
+  .site-footer {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding: 28px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  /* ---------- Модальные окна ---------- */
   .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.85);
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(4px);
     z-index: 1000;
     display: none;
     align-items: center;
@@ -113,17 +273,19 @@
   .overlay.active { display: flex; }
   .modal {
     background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,.1);
     border-radius: var(--radius);
     width: 92%;
     max-width: 560px;
     max-height: 80vh;
     display: flex;
     flex-direction: column;
+    box-shadow: var(--shadow);
+    animation: pop .3s ease;
   }
   .modal-head {
     padding: 18px 22px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,.08);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -142,28 +304,27 @@
     align-items: center;
     gap: 14px;
     padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
   }
-  .cart-item img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; }
-  .cart-item-info h4 { font-size: 0.98rem; margin-bottom: 4px; }
-  .cart-item-info span { color: var(--muted); font-size: 0.88rem; }
+  .cart-item:last-child { border-bottom: none; }
+  .cart-item img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+  .cart-item-info h4 { font-size: .98rem; margin-bottom: 4px; }
+  .cart-item-info span { color: var(--muted); font-size: .88rem; }
   .remove-btn {
     margin-left: auto;
     background: transparent;
-    border: 1px solid rgba(255,92,108,0.5);
+    border: 1px solid rgba(255,92,108,.5);
     color: var(--danger);
     width: 34px;
     height: 34px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 1rem;
+    flex-shrink: 0;
   }
-  .remove-btn:hover { background: rgba(255,92,108,0.15); }
+  .remove-btn:hover { background: rgba(255,92,108,.15); }
   .empty-note { text-align: center; color: var(--muted); padding: 30px 0; }
-  .modal-foot {
-    padding: 18px 22px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
+  .modal-foot { padding: 18px 22px; border-top: 1px solid rgba(255,255,255,.08); }
   .total-row {
     display: flex;
     justify-content: space-between;
@@ -179,6 +340,7 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
     font-weight: 700;
+    font-family: var(--font);
     cursor: pointer;
   }
   .checkout-btn:hover { filter: brightness(1.15); }
@@ -191,22 +353,24 @@
     border: none;
     cursor: pointer;
     width: 100%;
-    font-size: 0.9rem;
+    font-size: .9rem;
+    font-family: var(--font);
   }
   .back-link:hover { color: var(--text); }
 
   /* ---------- Окно регистрации ---------- */
-  #authOverlay { z-index: 2000; }
   .auth-modal { max-width: 400px; padding: 30px; }
-  .auth-title { text-align: center; margin-bottom: 20px; }
+  .auth-modal .modal-head { border-bottom: none; padding: 0 0 6px; }
+  .auth-title { margin: 0; }
   .auth-form { display: flex; flex-direction: column; gap: 14px; }
   .auth-input {
     padding: 12px 14px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,.12);
     background: var(--bg);
     color: var(--text);
     font-size: 1rem;
+    font-family: var(--font);
   }
   .auth-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   .auth-btn {
@@ -216,98 +380,130 @@
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
     font-weight: 700;
+    font-family: var(--font);
     cursor: pointer;
   }
   .auth-btn:hover { filter: brightness(1.12); }
   .auth-switch {
     margin-top: 16px;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: .9rem;
     color: var(--muted);
   }
   .auth-switch a { color: var(--accent); cursor: pointer; text-decoration: underline; }
-  .auth-error { color: var(--danger); font-size: 0.88rem; text-align: center; min-height: 1.2em; }
+  .auth-error { color: var(--danger); font-size: .88rem; text-align: center; min-height: 1.2em; }
 
   /* ---------- Чат ---------- */
   .chat-fab {
     position: fixed;
     right: 22px;
     bottom: 22px;
-    width: 58px;
-    height: 58px;
+    z-index: 900;
+    width: 62px;
+    height: 62px;
     border-radius: 50%;
     border: none;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     cursor: pointer;
-    z-index: 900;
-    box-shadow: 0 10px 25px rgba(79,140,255,0.4);
+    box-shadow: 0 12px 32px var(--accent-glow);
+    animation: pulse 2.4s infinite;
+    transition: transform var(--transition), filter var(--transition);
+  }
+  .chat-fab:hover { transform: scale(1.08); filter: brightness(1.1); }
+  .chat-fab .dot {
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--danger);
+    border: 2px solid var(--bg);
   }
   .chat-widget {
     position: fixed;
     right: 22px;
-    bottom: 92px;
-    width: min(370px, calc(100vw - 32px));
-    height: min(520px, calc(100vh - 140px));
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.1);
+    bottom: 98px;
+    z-index: 950;
+    width: min(380px, calc(100vw - 32px));
+    height: min(540px, calc(100vh - 140px));
+    background: var(--bg-2);
+    border: 1px solid rgba(255,255,255,.1);
     border-radius: var(--radius);
+    box-shadow: var(--shadow);
     display: none;
     flex-direction: column;
     overflow: hidden;
-    z-index: 950;
   }
   .chat-widget.open { display: flex; }
   .chat-head {
-    padding: 14px 16px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
   }
-  .chat-head b { font-size: 0.98rem; }
-  .chat-head .status { font-size: 0.74rem; opacity: 0.85; display: block; }
+  .chat-head .ava {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    display: grid;
+    place-items: center;
+  }
+  .chat-head .title { font-weight: 600; font-size: .98rem; }
+  .chat-head .status { font-size: .74rem; opacity: .85; display: block; }
+  .chat-head .status::before { content: '●'; color: #7dffb2; margin-right: 5px; }
   .chat-head button {
     margin-left: auto;
-    background: rgba(255,255,255,0.18);
+    background: rgba(255,255,255,.18);
     color: #fff;
     border: none;
     border-radius: 8px;
-    width: 30px;
-    height: 30px;
+    width: 30px; height: 30px;
     cursor: pointer;
+    font-size: 1rem;
   }
+  .chat-head button:hover { background: rgba(255,255,255,.32); }
   .chat-body {
     flex: 1;
     overflow-y: auto;
-    padding: 14px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
   }
   .msg {
     max-width: 82%;
     padding: 9px 13px;
     border-radius: 14px;
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: .9rem;
+    line-height: 1.5;
+    word-wrap: break-word;
     white-space: pre-wrap;
+    animation: pop .25s ease;
   }
-  .msg-bot { align-self: flex-start; background: var(--panel-2); }
-  .msg-user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-  .typing { display: none; padding: 10px 14px; color: var(--muted); font-size: 0.85rem; }
+  .msg-bot { align-self: flex-start; background: var(--panel-2); border-bottom-left-radius: 4px; }
+  .msg-user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-bottom-right-radius: 4px; }
+  .typing { display: none; padding: 8px 14px; color: var(--muted); font-size: .85rem; }
   .typing.show { display: block; }
-  .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
   .chat-form input {
     flex: 1;
+    min-width: 0;
     padding: 11px 13px;
     border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: var(--bg);
+    border: 1px solid rgba(255,255,255,.15);
+    background: var(--panel);
     color: var(--text);
-    font-size: 0.95rem;
+    font-family: var(--font);
+    font-size: .95rem;
   }
+  .chat-form input:focus { outline: 2px solid var(--accent); border-color: transparent; }
   .chat-form button {
     padding: 11px 15px;
     border: none;
@@ -316,37 +512,110 @@
     color: #fff;
     cursor: pointer;
   }
+  .chat-form button:hover { filter: brightness(1.15); }
 
+  /* ---------- Анимации ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(8px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+    50% { box-shadow: 0 0 0 12px transparent; }
+  }
+
+  /* ---------- Адаптив ---------- */
   @media (max-width: 640px) {
-    header { padding: 12px 16px; }
-    nav { display: none; }
-    .chat-widget { right: 12px; left: 12px; width: auto; }
+    .nav { display: none; }
+    section { padding: 48px 0; }
+    .hero { padding: 56px 0 44px; }
+    .chat-widget { right: 12px; left: 12px; bottom: 92px; width: auto; }
+    .chat-fab { right: 16px; bottom: 16px; width: 56px; height: 56px; }
   }
 </style>
 </head>
 <body>
+<div class="bg-glow"></div>
 
-<header>
-  <div class="logo">ShopSupport</div>
-  <nav>
-    <a href="#products">Товары</a>
-    <a href="#products">Возможности</a>
-    <a href="#products">Вопросы</a>
-  </nav>
-  <button class="cart-btn" id="openCartBtn">🛒 Корзина (<span id="cartCount">0</span>)</button>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-mark">🛍</span>
+      <span>Shop<em>Support</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#products">Товары</a>
+      <a href="#how">Как работает</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="openCartBtn">🛒 Корзина (<span id="cartCount">0</span>)</button>
+      <button class="btn" id="headerChatBtn">Чат с поддержкой</button>
+    </div>
+  </div>
 </header>
 
 <main>
-  <h1>Популярные товары</h1>
-  <div class="products-grid" id="productsGrid"></div>
+  <section class="hero container">
+    <span class="badge">Поддержка 24/7</span>
+    <h1>Интернет-магазин, где <span class="grad">ответ приходит за секунды</span></h1>
+    <p>Наш чат-бот поддержки знает всё о заказах, доставке, оплате и возврате. Не нужно ждать оператора — большинство вопросов решаются прямо в диалоге.</p>
+    <div class="hero-actions">
+      <button class="btn" id="heroChatBtn">💬 Открыть чат</button>
+      <a class="btn btn-ghost" href="#products">Каталог товаров</a>
+    </div>
+  </section>
+
+  <section id="features" class="container">
+    <h2 class="section-title">Чем поможет бот</h2>
+    <p class="section-sub">Задайте вопрос своими словами — бот распознает тему и ответит</p>
+    <div class="cards">
+      <div class="card"><div class="icon">📦</div><h3>Заказы</h3><p>Где мой заказ, статус посылки, как отменить или изменить состав заказа.</p></div>
+      <div class="card"><div class="icon">🚚</div><h3>Доставка</h3><p>Сроки и стоимость курьерской доставки, пункты выдачи, отправка по регионам.</p></div>
+      <div class="card"><div class="icon">💳</div><h3>Оплата</h3><p>Карты, СБП, наличные при получении. Когда списываются деньги и как вернуть.</p></div>
+      <div class="card"><div class="icon">↩️</div><h3>Возврат</h3><p>Условия возврата в течение 14 дней и сроки поступления денег на карту.</p></div>
+    </div>
+  </section>
+
+  <section id="products" class="container">
+    <h2 class="section-title">Популярные товары</h2>
+    <p class="section-sub">Выбирайте и добавляйте в корзину — бот поможет с оформлением</p>
+    <div class="product-grid" id="productsGrid"></div>
+  </section>
+
+  <section id="how" class="container steps">
+    <h2 class="section-title">Как это работает</h2>
+    <p class="section-sub">Три шага до ответа</p>
+    <div class="step"><div><h4>Откройте чат</h4><p>Кнопка в правом нижнем углу или любая кнопка «Открыть чат» на странице.</p></div></div>
+    <div class="step"><div><h4>Напишите вопрос</h4><p>«Где мой заказ?», «Сколько стоит доставка?» — в свободной форме.</p></div></div>
+    <div class="step"><div><h4>Получите ответ</h4><p>Бот отвечает мгновенно, история диалога сохраняется даже после перезагрузки страницы.</p></div></div>
+  </section>
+
+  <section id="faq" class="container">
+    <h2 class="section-title">Частые вопросы</h2>
+    <p class="section-sub">На них бот тоже ответит в чате</p>
+    <div class="cards">
+      <div class="card"><div class="icon">⏱</div><h3>Когда придёт заказ?</h3><p>Курьером по Москве — 1–2 дня, в регионы — 3–7 дней, в пункты выдачи — от 2 дней.</p></div>
+      <div class="card"><div class="icon">🎁</div><h3>Есть скидки?</h3><p>Промокоды публикуются в разделе «Акции», например SHOP10 на скидку 10%.</p></div>
+      <div class="card"><div class="icon">👩‍💼</div><h3>Нужен оператор?</h3><p>Напишите «оператор» в чате — бот передаст контакты живого специалиста.</p></div>
+      <div class="card"><div class="icon">🔐</div><h3>Данные в безопасности?</h3><p>Аккаунты хранятся в браузере, корзина не пропадает после перезагрузки страницы.</p></div>
+    </div>
+  </section>
 </main>
 
-<!-- Окно корзины -->
+<footer class="site-footer">ShopSupport — учебный проект: чат-бот поддержки интернет-магазина</footer>
+
+<!-- Окно корзины (открывается поверх сайта) -->
 <div class="overlay" id="cartOverlay">
   <div class="modal">
     <div class="modal-head">
       <h2>Ваша корзина</h2>
-      <button class="close-x" id="closeCartBtn" title="Вернуться на сайт">&times;</button>
+      <button class="close-x" id="closeCartBtn" title="Вернуться на основной сайт">&times;</button>
     </div>
     <div class="modal-body" id="cartItemsList"></div>
     <div class="modal-foot">
@@ -360,8 +629,8 @@
 <!-- Окно регистрации / входа -->
 <div class="overlay" id="authOverlay">
   <div class="modal auth-modal">
-    <div class="modal-head" style="border:none; padding:0 0 6px;">
-      <h2 class="auth-title" id="authTitle" style="margin:0;">Вход в аккаунт</h2>
+    <div class="modal-head">
+      <h2 class="auth-title" id="authTitle">Вход в аккаунт</h2>
       <button class="close-x" id="authCloseBtn">&times;</button>
     </div>
     <form class="auth-form" id="authForm">
@@ -374,21 +643,22 @@
   </div>
 </div>
 
-<!-- Плавающий чат -->
-<button class="chat-fab" id="chatFab">💬</button>
-<div class="chat-widget" id="chatWidget">
+<!-- Плавающее окно бота -->
+<button class="chat-fab" id="chatFab" title="Открыть чат поддержки">💬<span class="dot" id="unreadDot"></span></button>
+<div class="chat-widget" id="chatWidget" role="dialog" aria-label="Чат поддержки">
   <div class="chat-head">
+    <span class="ava">🤖</span>
     <div>
-      <b>ShopSupport бот</b>
-      <span class="status">● онлайн</span>
+      <span class="title">ShopSupport бот</span>
+      <span class="status">онлайн · отвечает мгновенно</span>
     </div>
-    <button id="chatCloseBtn">✕</button>
+    <button id="chatCloseBtn" title="Закрыть чат">✕</button>
   </div>
   <div class="chat-body" id="chatBody"></div>
   <div class="typing" id="typing">Бот печатает…</div>
   <form class="chat-form" id="chatForm">
-    <input type="text" id="msgInput" placeholder="Напишите сообщение…" autocomplete="off">
-    <button type="submit">➤</button>
+    <input type="text" id="msgInput" placeholder="Напишите сообщение…" autocomplete="off" maxlength="2000">
+    <button type="submit" id="sendBtn">➤</button>
   </form>
 </div>
 
@@ -397,15 +667,15 @@
 
 // ===== Данные товаров =====
 var products = [
-  { id: 1, title: "Беспроводные наушники Pro",  price: 12990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Headphones" },
-  { id: 2, title: "Смарт-часы Ultra",           price: 8490,  img: "https://placehold.co/400x300/8a5cff/ffffff?text=Watch" },
-  { id: 3, title: "Фитнес-браслет Active",      price: 2990,  img: "https://placehold.co/400x300/4f8cff/ffffff?text=Band" },
-  { id: 4, title: "Умная колонка Mini",         price: 5490,  img: "https://placehold.co/400x300/8a5cff/ffffff?text=Speaker" },
-  { id: 5, title: "Пауэрбанк 20000 mAh",        price: 3490,  img: "https://placehold.co/400x300/4f8cff/ffffff?text=Powerbank" },
-  { id: 6, title: "Кабель USB-C, 2 метра",      price: 990,   img: "https://placehold.co/400x300/8a5cff/ffffff?text=Cable" }
+  { id: 1, title: "Беспроводные наушники Pro", price: 12990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Headphones" },
+  { id: 2, title: "Смарт-часы Ultra", price: 8490, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Watch" },
+  { id: 3, title: "Фитнес-браслет Active", price: 2990, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Band" },
+  { id: 4, title: "Умная колонка Mini", price: 5490, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Speaker" },
+  { id: 5, title: "Пауэрбанк 20000 mAh", price: 3490, img: "https://placehold.co/400x300/4f8cff/ffffff?text=Powerbank" },
+  { id: 6, title: "Кабель USB-C, 2 метра", price: 990, img: "https://placehold.co/400x300/8a5cff/ffffff?text=Cable" }
 ];
 
-// ===== Корзина (сохраняется в localStorage) =====
+// ===== Корзина =====
 var cart = [];
 try {
   cart = JSON.parse(localStorage.getItem("shop_cart") || "[]");
@@ -431,12 +701,12 @@ function renderProducts() {
 }
 
 function addToCart(id) {
-  var product = null;
   for (var i = 0; i < products.length; i++) {
-    if (products[i].id === id) { product = products[i]; break; }
+    if (products[i].id === id) {
+      cart.push(products[i]);
+      break;
+    }
   }
-  if (!product) return;
-  cart.push(product);
   saveCart();
   updateCartUI();
 }
@@ -472,19 +742,17 @@ function updateCartUI() {
   document.getElementById("cartTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
 }
 
-// Клик по карточкам товаров (делегирование — работает всегда)
+// Делегирование кликов: работает всегда
 document.getElementById("productsGrid").addEventListener("click", function (e) {
   var btn = e.target.closest(".btn-add");
   if (btn) addToCart(Number(btn.getAttribute("data-id")));
 });
-
-// Клик по кнопкам удаления в корзине
 document.getElementById("cartItemsList").addEventListener("click", function (e) {
   var btn = e.target.closest(".remove-btn");
   if (btn) removeFromCart(Number(btn.getAttribute("data-index")));
 });
 
-// Открытие / закрытие корзины (кнопка возврата на основной сайт)
+// Открытие / закрытие корзины
 var cartOverlay = document.getElementById("cartOverlay");
 document.getElementById("openCartBtn").addEventListener("click", function () {
   cartOverlay.classList.add("active");
@@ -495,7 +763,6 @@ document.getElementById("backBtn").addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", function (e) {
   if (e.target === cartOverlay) closeCart();
 });
-
 document.getElementById("checkoutBtn").addEventListener("click", function () {
   if (cart.length === 0) return;
   alert("Заказ на сумму " + document.getElementById("cartTotal").textContent + " оформлен! (учебный проект)");
@@ -513,9 +780,7 @@ function openAuth() {
   authOverlay.classList.add("active");
   setAuthMode(false);
 }
-function closeAuth() {
-  authOverlay.classList.remove("active");
-}
+function closeAuth() { authOverlay.classList.remove("active"); }
 
 function setAuthMode(register) {
   isRegisterMode = register;
@@ -565,7 +830,6 @@ document.getElementById("authForm").addEventListener("submit", function (e) {
     }
   }
 });
-
 document.getElementById("authCloseBtn").addEventListener("click", closeAuth);
 
 // При загрузке: если пользователь не «входил» — показать окно
@@ -578,19 +842,9 @@ if (!localStorage.getItem("shop_user")) {
 // ===== Чат-бот =====
 var chatWidget = document.getElementById("chatWidget");
 var chatBody = document.getElementById("chatBody");
-var typing = document.getElementById("typing");
+var typingEl = document.getElementById("typing");
 var msgInput = document.getElementById("msgInput");
-
-document.getElementById("chatFab").addEventListener("click", function () {
-  chatWidget.classList.add("open");
-  msgInput.focus();
-  if (!chatBody.children.length) {
-    addMessage("bot", "Здравствуйте! Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары 🙂");
-  }
-});
-document.getElementById("chatCloseBtn").addEventListener("click", function () {
-  chatWidget.classList.remove("open");
-});
+var chatWasOpened = false;
 
 function addMessage(sender, text) {
   var div = document.createElement("div");
@@ -603,11 +857,11 @@ function addMessage(sender, text) {
 function botReply(text) {
   var t = text.toLowerCase();
   if (t.indexOf("привет") >= 0 || t.indexOf("здравств") >= 0)
-    return "Здравствуйте! Чем могу помочь? Спросите про заказ, доставку, оплату или товары.";
+    return "Здравствуйте! Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары.";
   if (t.indexOf("заказ") >= 0 || t.indexOf("статус") >= 0)
-    return "Статус заказа виден в разделе «Мои заказы» личного кабинета.";
+    return "Статус заказа: «Собирается — Отправлен — В пути — Доставлен». Видно в разделе «Мои заказы».";
   if (t.indexOf("доставк") >= 0)
-    return "Доставка: курьером по Москве 1–2 дня (399 ₽), в регионы 3–7 дней (299 ₽), в пункты выдачи от 2 дней (149 ₽).";
+    return "Доставка: курьером по Москве 1–2 дня (399 ₽, от 5000 ₽ бесплатно), в регионы 3–7 дней (299 ₽), в пункты выдачи от 2 дней (149 ₽).";
   if (t.indexOf("оплат") >= 0 || t.indexOf("карт") >= 0)
     return "Принимаем карты Мир/Visa/Mastercard, СБП и наличные при получении.";
   if (t.indexOf("возврат") >= 0 || t.indexOf("верну") >= 0)
@@ -625,17 +879,42 @@ function botReply(text) {
   return "Извините, я не понял вопрос. Напишите «оператор», чтобы связаться со специалистом.";
 }
 
+function openChat() {
+  chatWidget.classList.add("open");
+  chatWasOpened = true;
+  document.getElementById("unreadDot").style.display = "none";
+  if (!chatBody.children.length) {
+    addMessage("bot", "Здравствуйте! 👋 Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары.");
+  }
+  setTimeout(function () { msgInput.focus(); }, 100);
+}
+
+document.getElementById("chatFab").addEventListener("click", openChat);
+document.getElementById("chatCloseBtn").addEventListener("click", function () {
+  chatWidget.classList.remove("open");
+});
+document.getElementById("headerChatBtn").addEventListener("click", openChat);
+document.getElementById("heroChatBtn").addEventListener("click", openChat);
+
 document.getElementById("chatForm").addEventListener("submit", function (e) {
   e.preventDefault();
   var text = msgInput.value.trim();
   if (!text) return;
   addMessage("user", text);
   msgInput.value = "";
-  typing.classList.add("show");
+  typingEl.classList.add("show");
   setTimeout(function () {
-    typing.classList.remove("show");
+    typingEl.classList.remove("show");
     addMessage("bot", botReply(text));
   }, 900 + Math.random() * 600);
+});
+
+// Закрытие окон по Escape
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") {
+    chatWidget.classList.remove("open");
+    closeCart();
+  }
 });
 
 // ===== Старт =====
