@@ -1,0 +1,8 @@
+[
+  { "id": 1, "title": "Беспроводные наушники Pro", "price": 12990, "img": "https://placehold.co/400x300/4f8cff/ffffff?text=Headphones" },
+  { "id": 2, "title": "Смарт-часы Ultra", "price": 8490, "img": "https://placehold.co/400x300/8a5cff/ffffff?text=Watch" },
+  { "id": 3, "title": "Фитнес-браслет Active", "price": 2990, "img": "https://placehold.co/400x300/4f8cff/ffffff?text=Band" },
+  { "id": 4, "title": "Умная колонка Mini", "price": 5490, "img": "https://placehold.co/400x300/8a5cff/ffffff?text=Speaker" },
+  { "id": 5, "title": "Пауэрбанк 20000 mAh", "price": 3490, "img": "https://placehold.co/400x300/4f8cff/ffffff?text=Powerbank" },
+  { "id": 6, "title": "Кабель USB-C, 2 метра", "price": 990, "img": "https://placehold.co/400x300/8a5cff/ffffff?text=Cable" }
+]
