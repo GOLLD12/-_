@@ -527,14 +527,66 @@
     0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
     50% { box-shadow: 0 0 0 12px transparent; }
   }
-
-  /* ---------- Адаптив ---------- */
-  @media (max-width: 640px) {
+  /* ---------- Планшеты ---------- */
+  @media (max-width: 900px) {
     .nav { display: none; }
-    section { padding: 48px 0; }
-    .hero { padding: 56px 0 44px; }
-    .chat-widget { right: 12px; left: 12px; bottom: 92px; width: auto; }
-    .chat-fab { right: 16px; bottom: 16px; width: 56px; height: 56px; }
+    .header-inner { padding: 12px 16px; }
+    section { padding: 56px 0; }
+  }
+
+  /* ---------- Телефоны ---------- */
+  @media (max-width: 640px) {
+    section { padding: 44px 0; }
+    .hero { padding: 44px 0 36px; }
+    .hero h1 { font-size: 1.6rem; }
+    .hero h1 .grad { word-break: break-word; }
+    .hero p { font-size: 1rem; }
+    .hero-actions .btn { width: 100%; max-width: 320px; }
+    .section-title { font-size: 1.45rem; }
+    .section-sub { margin-bottom: 28px; font-size: .92rem; }
+
+    /* Шапка: компактно, без обрезания */
+    .header-inner { gap: 8px; }
+    .header-actions { gap: 8px; }
+    /* Кнопка чата в шапке дублирует круглую кнопку снизу — на телефоне прячем её */
+    #headerChatBtn { display: none; }
+    .cart-btn {
+      padding: 9px 14px;
+      font-size: .9rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .logo { font-size: 1.05rem; }
+
+    /* Одна колонка вместо сетки */
+    .product-grid { grid-template-columns: 1fr; gap: 16px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { padding: 20px 18px; }
+    .step { padding: 16px 18px; margin-bottom: 16px; }
+
+    /* Корзина и вход — шторкой снизу */
+    .overlay { padding: 0; }
+    .modal {
+      width: 100%;
+      max-width: none;
+      border-radius: 18px 18px 0 0;
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      max-height: 88vh;
+    }
+    .cart-item img { width: 44px; height: 44px; }
+    .cart-item-info h4 { font-size: .92rem; }
+
+    /* Чат: почти на весь экран, кнопка не мешает пальцем */
+    .chat-widget {
+      right: 8px;
+      left: 8px;
+      bottom: 86px;
+      width: auto;
+      height: min(68vh, 520px);
+    }
+    .chat-fab { right: 14px; bottom: 14px; width: 54px; height: 54px; font-size: 1.3rem; }
   }
 </style>
 </head>
