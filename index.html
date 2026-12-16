@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Техно Волна  — интернет-магазин с живой поддержкой</title>
+<title>Техно Волна — интернет-магазин с живой поддержкой</title>
 <style>
   :root {
     --bg: #0d1220;
@@ -23,6 +23,7 @@
     --transition: .25s ease;
   }
 
+  /* ---------- Светлая тема ---------- */
   body.light {
     --bg: #f2f5fc;
     --bg-2: #ffffff;
@@ -61,6 +62,7 @@
       radial-gradient(500px 500px at 50% 90%, rgba(79,140,255,.08), transparent);
   }
 
+  /* ---------- Шапка ---------- */
   .site-header {
     position: sticky;
     top: 0;
@@ -163,6 +165,7 @@
   .theme-btn:hover { transform: rotate(15deg); border-color: var(--text); color: var(--text); }
   body.light .theme-btn { border-color: rgba(26,35,64,.2); }
 
+  /* ---------- Контент ---------- */
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   section { padding: 72px 0; }
 
@@ -231,6 +234,7 @@
   .card h3 { margin-bottom: 8px; font-size: 1.08rem; }
   .card p { color: var(--muted); font-size: .92rem; line-height: 1.55; }
 
+  /* ---------- Товары ---------- */
   .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -271,6 +275,7 @@
   }
   .btn-add:hover { filter: brightness(1.15); transform: scale(1.02); }
 
+  /* ---------- Шаги ---------- */
   .steps { counter-reset: step; }
   .step {
     display: flex;
@@ -298,6 +303,7 @@
   .step h4 { margin-bottom: 4px; }
   .step p { color: var(--muted); font-size: .93rem; line-height: 1.55; }
 
+  /* ---------- Футер ---------- */
   .site-footer {
     border-top: 1px solid rgba(255,255,255,.07);
     padding: 28px 0;
@@ -306,6 +312,7 @@
     font-size: .82rem;
   }
 
+  /* ---------- Модальные окна ---------- */
   .overlay {
     position: fixed;
     inset: 0;
@@ -404,6 +411,7 @@
   }
   .back-link:hover { color: var(--text); }
 
+  /* ---------- Окно регистрации ---------- */
   .auth-modal { max-width: 400px; padding: 30px; }
   .auth-modal .modal-head { border-bottom: none; padding: 0 0 6px; }
   .auth-title { margin: 0; }
@@ -441,6 +449,7 @@
   .auth-switch a { color: var(--accent); cursor: pointer; text-decoration: underline; }
   .auth-error { color: var(--danger); font-size: .88rem; text-align: center; min-height: 1.2em; }
 
+  /* ---------- Комментарии ---------- */
   .review-form {
     max-width: 640px;
     margin: 0 auto 36px;
@@ -500,6 +509,7 @@
   .review-del:hover { background: rgba(255,92,108,.15); }
   .review-text { color: var(--muted); font-size: .95rem; line-height: 1.55; white-space: pre-wrap; }
 
+  /* ---------- Чат ---------- */
   .chat-fab {
     position: fixed;
     right: 22px;
@@ -629,6 +639,7 @@
   .chat-form button:disabled,
   .chat-form input:disabled { opacity: .5; cursor: not-allowed; }
 
+  /* ---------- Анимации ---------- */
   @keyframes rise {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -642,12 +653,14 @@
     50% { box-shadow: 0 0 0 12px transparent; }
   }
 
+  /* ---------- Планшеты ---------- */
   @media (max-width: 900px) {
     .nav { display: none; }
     .header-inner { padding: 12px 16px; }
     section { padding: 56px 0; }
   }
 
+  /* ---------- Телефоны ---------- */
   @media (max-width: 640px) {
     section { padding: 44px 0; }
     .hero { padding: 44px 0 36px; }
@@ -692,7 +705,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="logo" href="#">
-      <span class="logo-mark">🛍</span>
+      <span class="logo-mark">⚡</span>
       <span>Техно<em>Волна</em></span>
     </a>
     <nav class="nav">
@@ -753,7 +766,7 @@
       <div class="card"><div class="icon">⏱</div><h3>Когда придёт заказ?</h3><p>Курьером по Москве — 1–2 дня, в регионы — 3–7 дней, в пункты выдачи — от 2 дней.</p></div>
       <div class="card"><div class="icon">🎁</div><h3>Есть скидки?</h3><p>Промокоды публикуются в разделе «Акции», например SHOP10 на скидку 10%.</p></div>
       <div class="card"><div class="icon">👩‍💼</div><h3>Нужен оператор?</h3><p>Напишите «оператор» в чате — бот передаст контакты живого специалиста.</p></div>
-      <div class="card"><div class="icon">🔐</div><h3>Данные в безопасности?</h3><p>Аккаунты хранятся в браузере, корзина не пропадает после перезагрузки страницы.</p></div>
+      <div class="card"><div class="icon">🔐</div><h3>Данные в безопасности?</h3><p>Пароли хранятся с криптографическим хэшированием, история диалогов — в базе данных.</p></div>
     </div>
   </section>
 
@@ -775,8 +788,9 @@
   </section>
 </main>
 
-<footer class="site-footer">Техно Волна — учебный проект: чат-бот поддержки интернет-магазина</footer>
+<footer class="site-footer">Техно Волна — учебный проект: чат-бот поддержки интернет-магазина на FastAPI</footer>
 
+<!-- Окно корзины -->
 <div class="overlay" id="cartOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -792,6 +806,7 @@
   </div>
 </div>
 
+<!-- Окно регистрации / входа -->
 <div class="overlay" id="authOverlay">
   <div class="modal auth-modal">
     <div class="modal-head">
@@ -808,12 +823,13 @@
   </div>
 </div>
 
+<!-- Плавающий чат -->
 <button class="chat-fab" id="chatFab" title="Открыть чат поддержки">💬<span class="dot" id="unreadDot"></span></button>
 <div class="chat-widget" id="chatWidget" role="dialog" aria-label="Чат поддержки">
   <div class="chat-head">
     <span class="ava">🤖</span>
     <div>
-      <span class="title">Техно Волна бот</span>
+      <span class="title">ТехноВолна бот</span>
       <span class="status">онлайн · отвечает мгновенно</span>
     </div>
     <button id="chatCloseBtn" title="Закрыть чат">✕</button>
@@ -830,6 +846,9 @@
 <script>
 "use strict";
 
+/* ============================================================
+   Переключатель темы: сохраняется в localStorage
+   ============================================================ */
 function applyTheme(theme) {
   if (theme === "light") {
     document.body.classList.add("light");
@@ -845,12 +864,15 @@ document.getElementById("themeBtn").addEventListener("click", function () {
   applyTheme(document.body.classList.contains("light") ? "dark" : "light");
 });
 
+/* ============================================================
+   Запасной модуль Bot: работает, если API-сервер не запущен
+   ============================================================ */
 var Bot = (function () {
   return {
     reply: function (text) {
       var t = text.toLowerCase();
       if (t.indexOf("привет") >= 0 || t.indexOf("здравств") >= 0)
-        return "Здравствуйте! Я бот поддержки ShopSupport. Спросите про заказ, доставку, оплату или товары.";
+        return "Здравствуйте! Я бот поддержки ТехноВолна. Спросите про заказ, доставку, оплату или товары.";
       if (t.indexOf("заказ") >= 0 || t.indexOf("статус") >= 0)
         return "Статус заказа: «Собирается — Отправлен — В пути — Доставлен». Видно в разделе «Мои заказы».";
       if (t.indexOf("доставк") >= 0)
@@ -864,7 +886,7 @@ var Bot = (function () {
       if (t.indexOf("товар") >= 0 || t.indexOf("каталог") >= 0)
         return "У нас есть наушники, смарт-часы, фитнес-браслеты, колонки и аксессуары. Посмотрите раздел «Товары» выше!";
       if (t.indexOf("оператор") >= 0 || t.indexOf("человек") >= 0)
-        return "Передаю оператору: support@shop.example или 8-800-000-00-00, ежедневно с 9:00 до 21:00.";
+        return "Передаю оператору: support@technovolna.example или 8-800-000-00-00, ежедневно с 9:00 до 21:00.";
       if (t.indexOf("спасибо") >= 0)
         return "Пожалуйста! Рады помочь 🙂";
       if (t.indexOf("пока") >= 0 || t.indexOf("свидания") >= 0)
@@ -873,6 +895,42 @@ var Bot = (function () {
     }
   };
 })();
+
+/* ============================================================
+   API чат-бота (FastAPI): сообщение уходит на сервер,
+   где сохраняется в БД вместе с ответом.
+   Если сервер недоступен — включается запасной модуль Bot.
+   ============================================================ */
+var API_URL = "http://127.0.0.1:8000";
+var apiSessionId = Number(localStorage.getItem("shop_session_id")) || null;
+var apiToken = localStorage.getItem("shop_token") || null;
+
+function apiHeaders() {
+  var h = { "Content-Type": "application/json" };
+  if (apiToken) h["Authorization"] = "Bearer " + apiToken;
+  return h;
+}
+
+async function askApi(text) {
+  if (!apiSessionId) {
+    var resSession = await fetch(API_URL + "/chat/session", {
+      method: "POST",
+      headers: apiHeaders()
+    });
+    if (!resSession.ok) throw new Error("Не удалось создать сессию");
+    var sessionData = await resSession.json();
+    apiSessionId = sessionData.id;
+    localStorage.setItem("shop_session_id", apiSessionId);
+  }
+  var res = await fetch(API_URL + "/chat/message", {
+    method: "POST",
+    headers: apiHeaders(),
+    body: JSON.stringify({ session_id: apiSessionId, text: text })
+  });
+  if (!res.ok) throw new Error("Сервер ответил " + res.status);
+  var msg = await res.json();
+  return msg.text;
+}
 
 var Products = (function () {
   var fallback = [
@@ -1098,7 +1156,7 @@ document.getElementById("clearBtn").addEventListener("click", function () {
   chatBody.innerHTML = "";
 });
 
-document.getElementById("chatForm").addEventListener("submit", function (e) {
+document.getElementById("chatForm").addEventListener("submit", async function (e) {
   e.preventDefault();
   if (busy) return;
   var text = msgInput.value.trim();
@@ -1109,16 +1167,25 @@ document.getElementById("chatForm").addEventListener("submit", function (e) {
   sendBtn.disabled = true;
   msgInput.disabled = true;
   typingEl.classList.add("show");
+
+  var serverReply = null;
+  try {
+    serverReply = await askApi(text);
+  } catch (err) {
+    console.warn("API недоступен, отвечает встроенный бот:", err.message);
+    serverReply = null;
+  }
+
   setTimeout(function () {
     typingEl.classList.remove("show");
-    addMessage("bot", Bot.reply(text));
+    addMessage("bot", serverReply !== null ? serverReply : Bot.reply(text));
     busy = false;
     sendBtn.disabled = false;
     msgInput.disabled = false;
     msgInput.focus();
-  }, 900 + Math.random() * 600);
+  }, serverReply !== null ? 150 : 900 + Math.random() * 600);
 });
-
+  
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
     chatWidget.classList.remove("open");
