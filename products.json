@@ -1,8 +1,8 @@
 [
-  { "id": 1, "title": "Беспроводные наушники Pro", "price": 12990, "img": "https://placehold.co/400x300/4f8cff/ffffff?text=Headphones" },
-  { "id": 2, "title": "Смарт-часы Ultra", "price": 8490, "img": "https://placehold.co/400x300/8a5cff/ffffff?text=Watch" },
-  { "id": 3, "title": "Фитнес-браслет Active", "price": 2990, "img": "https://placehold.co/400x300/4f8cff/ffffff?text=Band" },
-  { "id": 4, "title": "Умная колонка Mini", "price": 5490, "img": "https://placehold.co/400x300/8a5cff/ffffff?text=Speaker" },
-  { "id": 5, "title": "Пауэрбанк 20000 mAh", "price": 3490, "img": "https://placehold.co/400x300/4f8cff/ffffff?text=Powerbank" },
-  { "id": 6, "title": "Кабель USB-C, 2 метра", "price": 990, "img": "https://placehold.co/400x300/8a5cff/ffffff?text=Cable" }
+  { "id": 1, "title": "Беспроводные наушники Pro", "price": 12990, "img": "https://w7.pngwing.com/pngs/142/507/png-transparent-headphones-audio-dr-dre-electronic-device-audio-equipment-audio.png" },
+  { "id": 2, "title": "Смарт-часы Ultra", "price": 8490, "img": "https://png.pngtree.com/png-vector/20240719/ourlarge/pngtree-smart-watch-png-image_13152917.png" },
+  { "id": 3, "title": "Фитнес-браслет Active", "price": 2990, "img": "https://avatars.mds.yandex.net/i?id=23f3a67ddd0ea7ca0c33ebaa3e70b6d9_l-4220229-images-thumbs&n=13" },
+  { "id": 4, "title": "Умная колонка Mini", "price": 5490, "img": "https://sensor-studio.ru/upload/iblock/85a/wfbk0hlw3ju1skyj27wl7bjxm771bito.png" },
+  { "id": 5, "title": "Пауэрбанк 20000 mAh", "price": 3490, "img": "https://image.made-in-china.com/2f0j00YlRotHgcIBbG/New-Wholesale-Super-Fast-Charge-Pd-Charging-Bank-20000mAh-Power-Bank.webp" },
+  { "id": 6, "title": "Кабель USB-C, 2 метра", "price": 990, "img": "https://avatars.mds.yandex.net/get-mpic/11408907/2a0000019993ed83cad6927b3c8c04fe8e3d/orig" }
 ]
