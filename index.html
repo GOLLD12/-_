@@ -119,13 +119,22 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    transition: filter var(--transition), transform var(--transition), box-shadow var(--transition);
+    transition: filter var(--transition), transform var(--transition), box-shadow var(--transition), color var(--transition);
   }
   .btn:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); }
   .btn:active { transform: scale(.97); }
-  .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); }
-  .btn-ghost:hover { background: rgba(255,255,255,.07); box-shadow: none; }
-  body.light .btn-ghost { border-color: rgba(26,35,64,.2); }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,.07);
+    box-shadow: none;
+    color: var(--text);
+  }
+  body.light .btn-ghost { border-color: rgba(26,35,64,.3); }
+  body.light .btn-ghost:hover { background: rgba(26,35,64,.06); }
   .cart-btn {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
