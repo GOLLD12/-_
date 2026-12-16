@@ -23,6 +23,25 @@
     --transition: .25s ease;
   }
 
+  /* ---------- Светлая тема ---------- */
+  body.light {
+    --bg: #f2f5fc;
+    --bg-2: #ffffff;
+    --panel: #ffffff;
+    --panel-2: #e9eef9;
+    --text: #1a2340;
+    --muted: #5a6a8f;
+    --accent-glow: rgba(79, 140, 255, .18);
+    --shadow: 0 20px 60px rgba(26, 35, 64, .12);
+  }
+  body.light .bg-glow {
+    background:
+      radial-gradient(600px 400px at 15% 10%, rgba(79,140,255,.12), transparent),
+      radial-gradient(700px 500px at 85% 25%, rgba(138,92,255,.10), transparent);
+  }
+  body.light .site-header { background: rgba(242, 245, 252, .85); }
+  body.light .msg-user { color: #fff; }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
@@ -30,6 +49,7 @@
     color: var(--text);
     background: var(--bg);
     overflow-x: hidden;
+    transition: background var(--transition), color var(--transition);
   }
 
   .bg-glow {
@@ -105,6 +125,7 @@
   .btn:active { transform: scale(.97); }
   .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); }
   .btn-ghost:hover { background: rgba(255,255,255,.07); box-shadow: none; }
+  body.light .btn-ghost { border-color: rgba(26,35,64,.2); }
   .cart-btn {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
@@ -120,6 +141,20 @@
   }
   .cart-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
   .header-actions { display: flex; gap: 10px; align-items: center; }
+  .theme-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--muted);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .theme-btn:hover { transform: rotate(15deg); border-color: var(--text); color: var(--text); }
+  body.light .theme-btn { border-color: rgba(26,35,64,.2); }
 
   /* ---------- Контент ---------- */
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
@@ -163,6 +198,13 @@
     transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     animation: rise .6s ease both;
   }
+  body.light .card,
+  body.light .product-card,
+  body.light .step,
+  body.light .review,
+  body.light .review-form,
+  body.light .modal,
+  body.light .chat-widget { border-color: rgba(26,35,64,.1); }
   .card:nth-child(2) { animation-delay: .08s; }
   .card:nth-child(3) { animation-delay: .16s; }
   .card:nth-child(4) { animation-delay: .24s; }
@@ -247,6 +289,7 @@
     display: grid;
     place-items: center;
     font-weight: 700;
+    color: #fff;
   }
   .step h4 { margin-bottom: 4px; }
   .step p { color: var(--muted); font-size: .93rem; line-height: 1.55; }
@@ -373,7 +416,9 @@
     font-size: 1rem;
     font-family: var(--font);
   }
+  body.light .auth-input { border-color: rgba(26,35,64,.15); }
   .auth-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .auth-input:disabled { opacity: .5; cursor: not-allowed; }
   .auth-btn {
     padding: 12px;
     border: none;
@@ -385,6 +430,7 @@
     cursor: pointer;
   }
   .auth-btn:hover { filter: brightness(1.12); }
+  .auth-btn:disabled { opacity: .5; cursor: not-allowed; filter: none; }
   .auth-switch {
     margin-top: 16px;
     text-align: center;
@@ -393,6 +439,66 @@
   }
   .auth-switch a { color: var(--accent); cursor: pointer; text-decoration: underline; }
   .auth-error { color: var(--danger); font-size: .88rem; text-align: center; min-height: 1.2em; }
+
+  /* ---------- Комментарии ---------- */
+  .review-form {
+    max-width: 640px;
+    margin: 0 auto 36px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .review-form textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 80px;
+    font-family: var(--font);
+  }
+  .review-form-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    gap: 12px;
+  }
+  .review-hint { color: var(--muted); font-size: .88rem; }
+  .review-form .auth-btn { padding: 10px 22px; }
+  .review {
+    max-width: 640px;
+    margin: 0 auto 16px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    animation: rise .4s ease both;
+  }
+  .review-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .review-ava {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .review-author { font-weight: 600; font-size: .95rem; }
+  .review-date { color: var(--muted); font-size: .78rem; }
+  .review-del {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid rgba(255,92,108,.4);
+    color: var(--danger);
+    border-radius: 8px;
+    width: 30px; height: 30px;
+    cursor: pointer;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+  .review-del:hover { background: rgba(255,92,108,.15); }
+  .review-text { color: var(--muted); font-size: .95rem; line-height: 1.55; white-space: pre-wrap; }
 
   /* ---------- Чат ---------- */
   .chat-fab {
@@ -484,7 +590,7 @@
     animation: pop .25s ease;
   }
   .msg-bot { align-self: flex-start; background: var(--panel-2); border-bottom-left-radius: 4px; }
-  .msg-user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-bottom-right-radius: 4px; }
+  .msg-user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-bottom-right-radius: 4px; color: #fff; }
   .typing { display: none; padding: 8px 14px; color: var(--muted); font-size: .85rem; }
   .typing.show { display: block; }
   .chat-form {
@@ -560,6 +666,7 @@
     #headerChatBtn { display: none; }
     .cart-btn { padding: 9px 14px; font-size: .9rem; flex-shrink: 0; }
     .logo { font-size: 1.05rem; }
+    .theme-btn { width: 38px; height: 38px; }
     .product-grid { grid-template-columns: 1fr; gap: 16px; }
     .cards { grid-template-columns: 1fr; }
     .card { padding: 20px 18px; }
@@ -576,6 +683,8 @@
     }
     .cart-item img { width: 44px; height: 44px; }
     .cart-item-info h4 { font-size: .92rem; }
+    .review-form-foot { flex-direction: column; align-items: stretch; }
+    .review-form .auth-btn { width: 100%; }
     .chat-widget { right: 8px; left: 8px; bottom: 86px; width: auto; height: min(68vh, 520px); }
     .chat-fab { right: 14px; bottom: 14px; width: 54px; height: 54px; font-size: 1.3rem; }
   }
@@ -595,8 +704,10 @@
       <a href="#products">Товары</a>
       <a href="#how">Как работает</a>
       <a href="#faq">Вопросы</a>
+      <a href="#reviews">Отзывы</a>
     </nav>
     <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" title="Переключить тему">🌙</button>
       <button class="cart-btn" id="openCartBtn">🛒 Корзина (<span id="cartCount">0</span>)</button>
       <button class="btn" id="headerChatBtn">Чат с поддержкой</button>
     </div>
@@ -636,7 +747,7 @@
     <p class="section-sub">Три шага до ответа</p>
     <div class="step"><div><h4>Откройте чат</h4><p>Кнопка в правом нижнем углу или любая кнопка «Открыть чат» на странице.</p></div></div>
     <div class="step"><div><h4>Напишите вопрос</h4><p>«Где мой заказ?», «Сколько стоит доставка?» — в свободной форме.</p></div></div>
-    <div class="step"><div><h4>Получите ответ</h4><p>Бот отвечает мгновенно, история диалога сохраняется даже после перезагрузки страницы.</p></div></div>
+    <div class="step"><div><h4>Получите ответ</h4><p>Бот отвечает мгновенно, диалог можно очистить кнопкой в форме чата.</p></div></div>
   </section>
 
   <section id="faq" class="container">
@@ -648,6 +759,23 @@
       <div class="card"><div class="icon">👩‍💼</div><h3>Нужен оператор?</h3><p>Напишите «оператор» в чате — бот передаст контакты живого специалиста.</p></div>
       <div class="card"><div class="icon">🔐</div><h3>Данные в безопасности?</h3><p>Аккаунты хранятся в браузере, корзина не пропадает после перезагрузки страницы.</p></div>
     </div>
+  </section>
+
+  <section id="reviews" class="container">
+    <h2 class="section-title">Отзывы покупателей</h2>
+    <p class="section-sub">Писать комментарии могут только зарегистрированные пользователи</p>
+
+    <form class="review-form" id="reviewForm">
+      <textarea class="auth-input" id="reviewText" rows="3"
+        placeholder="Поделитесь впечатлением о магазине…" maxlength="500"></textarea>
+      <div class="review-form-foot">
+        <span class="review-hint" id="reviewHint">Войдите, чтобы оставить комментарий</span>
+        <button type="submit" class="auth-btn" id="reviewSubmit" disabled>Отправить</button>
+      </div>
+      <p class="auth-error" id="reviewError"></p>
+    </form>
+
+    <div class="review-list" id="reviewList"></div>
   </section>
 </main>
 
@@ -708,6 +836,24 @@
 
 <script>
 "use strict";
+
+/* ============================================================
+   Переключатель темы: сохраняется в localStorage
+   ============================================================ */
+function applyTheme(theme) {
+  if (theme === "light") {
+    document.body.classList.add("light");
+    document.getElementById("themeBtn").textContent = "☀️";
+  } else {
+    document.body.classList.remove("light");
+    document.getElementById("themeBtn").textContent = "🌙";
+  }
+  localStorage.setItem("shop_theme", theme);
+}
+
+document.getElementById("themeBtn").addEventListener("click", function () {
+  applyTheme(document.body.classList.contains("light") ? "dark" : "light");
+});
 
 /* ============================================================
    Модуль Bot: генерация ответов бота
@@ -918,6 +1064,7 @@ document.getElementById("authForm").addEventListener("submit", function (e) {
     users.push({ email: email, password: password });
     localStorage.setItem("shop_users", JSON.stringify(users));
     localStorage.setItem("shop_user", email);
+    updateReviewAccess();
     closeAuth();
   } else {
     var found = false;
@@ -926,6 +1073,7 @@ document.getElementById("authForm").addEventListener("submit", function (e) {
     }
     if (found) {
       localStorage.setItem("shop_user", email);
+      updateReviewAccess();
       closeAuth();
     } else {
       errorEl.textContent = "Неверный email или пароль";
@@ -943,7 +1091,7 @@ if (!localStorage.getItem("shop_user")) {
 
 /* ============================================================
    Чат: отправка по кнопке и Enter, «бот печатает» с блокировкой,
-   очистка диалога кнопкой 🗑
+   очистка диалога кнопкой
    ============================================================ */
 var chatWidget = document.getElementById("chatWidget");
 var chatBody = document.getElementById("chatBody");
@@ -1012,8 +1160,110 @@ document.addEventListener("keydown", function (e) {
 });
 
 /* ============================================================
-   Старт: загрузка товаров из products.json (fetch + async/await)
+   Комментарии: пишут только авторизованные, хранятся в localStorage
    ============================================================ */
+var DEFAULT_REVIEWS = [
+  { author: "Анна К.", date: "2026-12-10 14:20", text: "Заказала наушники — доставили за день! Бот в чате быстро ответил на вопрос про гарантию." },
+  { author: "Дмитрий С.", date: "2026-12-11 09:05", text: "Удобно, что корзина сохраняется. Вернулся через день — всё на месте, довёл заказ до конца." },
+  { author: "Мария Л.", date: "2026-12-12 18:44", text: "Отличная поддержка! Вернула товар без проблем, деньги пришли за 3 дня." }
+];
+
+function loadReviews() {
+  try {
+    var saved = JSON.parse(localStorage.getItem("shop_reviews") || "null");
+    if (Array.isArray(saved)) return saved;
+  } catch (e) {}
+  return DEFAULT_REVIEWS;
+}
+var reviews = loadReviews();
+
+function saveReviews() {
+  localStorage.setItem("shop_reviews", JSON.stringify(reviews));
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function renderReviews() {
+  var list = document.getElementById("reviewList");
+  var currentUser = localStorage.getItem("shop_user");
+  var html = "";
+  for (var i = 0; i < reviews.length; i++) {
+    var r = reviews[i];
+    var initial = (r.author || "?").charAt(0).toUpperCase();
+    html += '<div class="review">'
+      + '<div class="review-head">'
+      + '<span class="review-ava">' + escapeHtml(initial) + '</span>'
+      + '<div><div class="review-author">' + escapeHtml(r.author) + '</div>'
+      + '<div class="review-date">' + escapeHtml(r.date) + '</div></div>'
+      + (currentUser && r.author === currentUser
+          ? '<button class="review-del" data-index="' + i + '" title="Удалить комментарий">✕</button>'
+          : "")
+      + '</div>'
+      + '<p class="review-text">' + escapeHtml(r.text) + '</p>'
+      + '</div>';
+  }
+  list.innerHTML = html;
+}
+
+function updateReviewAccess() {
+  var currentUser = localStorage.getItem("shop_user");
+  var hint = document.getElementById("reviewHint");
+  var submit = document.getElementById("reviewSubmit");
+  var textarea = document.getElementById("reviewText");
+  if (currentUser) {
+    hint.textContent = "Вы вошли как " + currentUser;
+    submit.disabled = false;
+    textarea.disabled = false;
+    textarea.placeholder = "Поделитесь впечатлением о магазине…";
+  } else {
+    hint.textContent = "Войдите, чтобы оставить комментарий";
+    submit.disabled = true;
+    textarea.disabled = true;
+    textarea.placeholder = "Комментарии доступны только зарегистрированным пользователям";
+  }
+}
+
+document.getElementById("reviewList").addEventListener("click", function (e) {
+  var btn = e.target.closest(".review-del");
+  if (btn) {
+    reviews.splice(Number(btn.getAttribute("data-index")), 1);
+    saveReviews();
+    renderReviews();
+  }
+});
+
+document.getElementById("reviewForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var errEl = document.getElementById("reviewError");
+  errEl.textContent = "";
+  if (!localStorage.getItem("shop_user")) {
+    openAuth();
+    return;
+  }
+  var text = document.getElementById("reviewText").value.trim();
+  if (!text) { errEl.textContent = "Комментарий не может быть пустым"; return; }
+  var now = new Date();
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  reviews.unshift({
+    author: localStorage.getItem("shop_user"),
+    date: now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate())
+          + " " + pad(now.getHours()) + ":" + pad(now.getMinutes()),
+    text: text
+  });
+  saveReviews();
+  renderReviews();
+  document.getElementById("reviewText").value = "";
+});
+
+/* ============================================================
+   Старт
+   ============================================================ */
+applyTheme(localStorage.getItem("shop_theme") || "dark");
+renderReviews();
+updateReviewAccess();
+
 Products.load().then(function (list) {
   products = list;
   renderProducts();
